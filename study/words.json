@@ -1,0 +1,43 @@
+{
+  "topic": "Words & Lexical Semantics",
+  "chapter": "2",
+  "summary": "This deck covers lexical semantics (lemmas, senses, and the relations between them) and vector semantics, where word meaning is represented as a vector learned from distributional context, computed with tf-idf or word2vec and compared using cosine similarity.",
+  "quickStudy": [
+    "Tokenization splits text into words; modern embedding systems use sub-word tokens that resemble morphemes more than written words.",
+    "A lemma can be polysemous (have multiple senses/concepts); senses relate via synonymy, antonymy, hyponymy, similarity, relatedness, and connotation.",
+    "Distributional hypothesis (Firth/Harris): you know a word by the company it keeps, so meaning is defined by neighboring words.",
+    "Vector semantics represents each word as a vector (embedding); similar words are nearby in space and we can generalize to unseen but similar words.",
+    "Cosine similarity (normalized dot product) compares vectors; raw dot product unfairly favors long, frequent-word vectors.",
+    "Two embedding families: sparse high-dimensional tf-idf vectors (count-based) and dense low-dimensional word2vec vectors (prediction-based)."
+  ],
+  "keyConcepts": [
+    {"term": "Tokenization", "def": "The NLP process of splitting a text into words. It can use whitespace in written text or linguistic units; modern embedding systems instead use compact sub-word token vocabularies that behave more like morphemes."},
+    {"term": "Lemma vs sense", "def": "A lemma is the dictionary headword form; a sense (or concept) is the meaning component of a word. A single lemma can be polysemous, carrying multiple senses (e.g. 'mouse' the rodent vs the device)."},
+    {"term": "Synonymy", "def": "Senses that have the same meaning in some or all contexts (couch/sofa, car/automobile). Perfect synonymy probably does not exist; words still differ by politeness, register, slang, or genre."},
+    {"term": "Principle of Contrast", "def": "The linguistic principle that a difference in form implies a difference in meaning, which is why exact synonyms are not expected to exist (Girard 1718)."},
+    {"term": "Similarity vs relatedness", "def": "Similar words share elements of meaning without being synonyms (cow/horse, coffee/tea). Related (associated) words connect in any way, often via a semantic frame or field, without being similar (coffee/cup)."},
+    {"term": "Semantic field", "def": "A set of words covering a particular semantic domain that bear structured relations to each other, e.g. hospital: surgeon, scalpel, nurse, anaesthetic."},
+    {"term": "Antonymy", "def": "Senses that are opposite in only one feature of meaning while otherwise very similar. They can form a binary opposition, sit at opposite ends of a scale (long/short), or be reversives (rise/fall, up/down)."},
+    {"term": "Connotation", "def": "The affective (sentiment) meaning of a word. Osgood et al. (1957) described it along three dimensions: valence (pleasantness), arousal (intensity), and dominance (control), making connotation a vector in 3-space."},
+    {"term": "Distributional hypothesis", "def": "The idea that a word's meaning is defined by its distribution in language, its neighboring words and grammatical environments. Captured by Firth ('know a word by the company it keeps') and Harris (1954): words with almost identical environments are synonyms."},
+    {"term": "Vector semantics / embeddings", "def": "The standard NLP model of meaning: each word is a vector ('embedding') in a multidimensional space, built automatically from which words appear nearby in text, so similar words are near each other."},
+    {"term": "Term-document & word-word matrices", "def": "A term-document matrix represents each document as a vector of word counts (basis of information retrieval); a word-word (term-context) matrix represents each word by counts of co-occurring words, so words with similar context vectors are similar in meaning."},
+    {"term": "Cosine similarity", "def": "A similarity metric based on the normalized dot product of two vectors. It corrects the raw dot product's bias toward long/frequent-word vectors; for non-negative term-term counts it ranges from 0 to 1."},
+    {"term": "tf-idf", "def": "A sparse weighting that multiplies term frequency (often squashed) by inverse document frequency. It down-weights words appearing in many documents (like 'the') and highlights distinctive words; documents can be as small as a paragraph."},
+    {"term": "word2vec (skip-gram with negative sampling)", "def": "A method producing short dense vectors by predicting rather than counting: a logistic-regression classifier is trained via self-supervision to tell real context words (positive) from randomly sampled non-neighbors (negative), and the learned weights become the embeddings."}
+  ],
+  "mustKnow": [
+    "A sense/concept is the meaning component of a word; lemmas can be polysemous (multiple senses).",
+    "There are probably no perfect synonyms; even identical-meaning words differ in politeness, register, slang, or genre.",
+    "Similarity = sharing meaning (cow/horse); relatedness/association = connected any way, e.g. via a semantic field (coffee/cup). SimLex-999 (Hill et al. 2015) collects human similarity ratings.",
+    "Antonyms are opposite in one feature only and otherwise similar; types include binary opposition, scalar opposites, and reversives (rise/fall).",
+    "Connotation varies along three affective dimensions from Osgood et al. (1957): valence, arousal, dominance (e.g. NRC VAD Lexicon, Mohammad 2018).",
+    "Distributional hypothesis: define meaning by distribution; Firth said 'You shall know a word by the company it keeps'; Harris (1954) said near-identical environments imply synonymy.",
+    "An embedding is a word represented as a vector embedded in space; every modern NLP algorithm uses embeddings, enabling generalization to similar unseen words.",
+    "Raw dot product favors long vectors and thus frequent words (the, of, you); cosine normalizes the dot product to fix this, ranging 0 to 1 for count vectors.",
+    "tf-idf = term frequency x inverse document frequency; idf is low for words like 'the' that occur in many documents and high for distinctive words.",
+    "Document frequency df is the number of documents a term occurs in (not total collection count); idf uses N, the total number of documents.",
+    "Sparse vs dense: tf-idf/PMI vectors are long (|V|=20k-50k) and mostly zero; word2vec/GloVe vectors are short (50-1000) and mostly non-zero, and tend to generalize better and capture synonymy.",
+    "Embedding properties: small windows (+/-2) give syntactically similar neighbors, large windows (+/-5) give semantic-field neighbors; the parallelogram model solves analogies (king - man + woman ~ queen) but only for frequent words and some relations, and embeddings reflect cultural/gender bias."
+  ]
+}

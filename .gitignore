@@ -1,0 +1,8 @@
+# Extracted lecture-slide text — intermediate only; not republished (respects course copyright)
+extracted/
+
+# OS / tooling junk
+.DS_Store
+__pycache__/
+*.pyc
+.venv/

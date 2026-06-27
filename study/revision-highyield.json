@@ -1,0 +1,49 @@
+{
+  "topic": "Quick Study: High-Yield Cheat Sheet",
+  "chapter": "",
+  "summary": "The revision decks emphasise two big strands: (1) linguistic foundations (descriptivism, Hockett's design features, syntax/constituency, the Chomsky-vs-statistical-NLP debate) and (2) modern LLMs (decoder transformers, attention, conditional generation, sampling/decoding, and the three-stage pretrain/finetune/align training pipeline).",
+  "quickStudy": [
+    "LLMs are next-word predictors: assign probabilities to word sequences and generate by sampling P(w_i | w_<i); most tasks (sentiment, QA, translation) can be reframed as conditional generation.",
+    "Three architectures: Decoders (GPT, Claude, Llama - causal/autoregressive, left-to-right), Encoders (BERT-family masked LMs, finetuned for classification), and Encoder-Decoders (T5, Whisper - for translation/ASR).",
+    "Attention computes contextual embeddings via a weighted sum of value vectors, using query (current token), key (prior tokens), value roles - fixing the staticness of word2vec embeddings.",
+    "Decoding: greedy is deterministic, generic and repetitive; random sampling adds weird low-probability tail words; temperature sampling divides logits by tau before softmax (tau<1 sharpens toward high-prob words = more quality/less diversity).",
+    "Three training stages: pretraining (self-supervised next-word prediction on huge web corpora), finetuning/instruction tuning, and alignment (RLHF/RLVR).",
+    "Cross-entropy loss for LMs reduces to -log of the probability the model assigns the correct next word; teacher forcing feeds the gold token (not the model's prediction) at the next step.",
+    "Perplexity: lower is better (= higher sequence probability); only comparable across models using the same tokenizer.",
+    "In-context learning (zero/few-shot, chain-of-thought) happens in the prompt at inference time and updates NO weights - distinct from pretraining via gradient descent.",
+    "Linguistics is descriptive not prescriptive: no language or mode (speech/writing/sign) is more correct, pure, or primitive than another.",
+    "The Chomsky vs statistical-NLP debate is a recurring framing: Chomsky called 'probability of a sentence' useless and grammar autonomous of meaning; the statistical/data-driven approach (Jelinek, Norvig) ultimately won out in modern NLP."
+  ],
+  "keyConcepts": [
+    {"term": "Language model", "def": "A model that assigns probabilities to word sequences and generates text by sampling the next word; LLMs learn this by guessing the next word over enormous text."},
+    {"term": "Decoder / causal LLM", "def": "An autoregressive, left-to-right generative model (GPT, Claude, Llama) that takes tokens as input and emits output tokens one at a time."},
+    {"term": "Conditional generation", "def": "Generating text conditioned on a prompt; computing P(next token | prior context) and sampling, the mechanism behind most LLM NLP tasks."},
+    {"term": "In-context learning", "def": "Learning from prompt demonstrations that improves performance at inference time without updating any model parameters."},
+    {"term": "Attention", "def": "A mechanism that builds a token's contextual embedding by selectively integrating (weighted-summing) information from surrounding tokens via query/key/value roles."},
+    {"term": "Contextual embedding", "def": "A word representation that differs by context, unlike static word2vec embeddings; computed using attention."},
+    {"term": "Temperature sampling", "def": "Reshaping the next-token distribution by dividing logits by temperature tau before softmax; low tau (<=1) sharpens toward high-probability tokens."},
+    {"term": "Teacher forcing", "def": "Training where, at each step, the correct (gold) token is added to the context rather than the model's own prediction."},
+    {"term": "Perplexity", "def": "An intrinsic evaluation metric inversely related to sequence probability; lower perplexity means a better model (same-tokenizer comparisons only)."},
+    {"term": "RLHF", "def": "Reinforcement Learning from Human Feedback: a reward model is learned from human preference rankings, then used to align model outputs (RLVR uses automatic verifiable rewards)."},
+    {"term": "Instruction tuning", "def": "Continued training on instruction-response pairs (same LM objective) so a base model follows instructions instead of merely continuing text."},
+    {"term": "Design features (Hockett)", "def": "Properties of language: e.g. semanticity, arbitrariness of the sign, discreteness, displacement, productivity, and recursion."},
+    {"term": "Constituent", "def": "A part of a sentence (e.g. NP, VP, PP) identified by tests: can stand alone, be replaced by a pronoun, and move together."},
+    {"term": "Retrieval-Augmented Generation (RAG)", "def": "Allowing a model to retrieve external text/embeddings at query time to inject up-to-date or local context into its generation."}
+  ],
+  "mustKnow": [
+    "Generation = repeatedly sampling the next token from the model's distribution; logits are turned into probabilities by softmax (y = softmax(u)).",
+    "Decoders = GPT/Claude/Llama (autoregressive); Encoders = BERT (masked LM, finetuned for classification); Encoder-decoders = T5/Whisper (translation, ASR).",
+    "Pretraining is self-supervised: the next word is the label, no human annotation needed.",
+    "Cross-entropy loss = -log p(correct next token); minimizing it maximizes the probability of the data.",
+    "Lower perplexity = better model; sensitive to tokenization/length so compare only same-tokenizer models.",
+    "Greedy decoding is deterministic and repetitive; sampling gives diversity; temperature trades quality vs diversity.",
+    "Few-shot and chain-of-thought are prompt-time (in-context) techniques with no weight updates.",
+    "A base model just continues text in the most likely way; alignment + instruction tuning make it conversational and useful.",
+    "RLHF learns a reward model from human preference data; RLVR uses automatically computed verifiable rewards.",
+    "Linguistics is descriptive, not prescriptive - there is no 'correct' or 'incorrect' language scientifically.",
+    "Saussure's 'arbitrariness of the sign': no inherent link between signal (form) and meaning.",
+    "Subfields: phonetics (sounds), phonology (sound systems), morphology (word structure), syntax (sentence structure), semantics (meaning), pragmatics (meaning in use).",
+    "Recursion and productivity let a finite set of discrete units generate infinitely many sentences ('The cat that the dog chased caught a mouse').",
+    "Chomsky argued grammar is autonomous of meaning and statistics give no insight; modern NLP took the opposite, data-driven path (Jelinek/Norvig)."
+  ]
+}

@@ -1,0 +1,292 @@
+{
+  "topic": "Sentences: POS Tagging & Parsing",
+  "source": "s3-sentences / SLP3",
+  "questions": [
+    {
+      "id": "sent-1",
+      "question": "In skip-gram training, how are negative examples obtained for a positive (target, context) pair?",
+      "options": [
+        "By manually labelling non-neighbour words",
+        "By randomly sampling other words from the lexicon, weighted by frequency",
+        "By using the words immediately adjacent to the target only",
+        "By taking the k most similar words to the target"
+      ],
+      "answer": 1,
+      "explanation": "The slides state that for each positive example we grab k negative examples, sampling other words in the lexicon by frequency.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sent-2",
+      "question": "Skip-gram trains a classifier whose learned weights are then used as what?",
+      "options": [
+        "The co-occurrence counts",
+        "The readability scores",
+        "The POS tags",
+        "The word embeddings"
+      ],
+      "answer": 3,
+      "explanation": "The approach uses logistic regression to distinguish positive from negative pairs, then uses the learned weights as the embeddings.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sent-3",
+      "question": "According to the slides, how does window size affect the kind of neighbours an embedding captures?",
+      "options": [
+        "Small windows give semantically related words; large windows give syntactic neighbours",
+        "Small windows capture antonyms; large windows capture synonyms",
+        "Window size has no effect on neighbour type",
+        "Small windows give syntactically similar words; large windows give related words in the same semantic field"
+      ],
+      "answer": 3,
+      "explanation": "With C=+/-2 nearest neighbours are syntactically similar (e.g. Hogwarts -> other fictional schools); with C=+/-5 they are topically related (e.g. Hogwarts -> Dumbledore, Malfoy).",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sent-4",
+      "question": "Using the parallelogram model, which computation is closest to 'queen'?",
+      "options": [
+        "king + man - woman",
+        "man - king + woman",
+        "woman - man + king",
+        "king - man + woman"
+      ],
+      "answer": 3,
+      "explanation": "The slides give king - man + woman is close to queen as a classic example of analogical reasoning via the parallelogram method.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sent-5",
+      "question": "What concern about word embeddings is illustrated by 'man : computer programmer :: woman : homemaker'?",
+      "options": [
+        "Embeddings can reflect and reproduce cultural bias",
+        "Embeddings only work for proper nouns",
+        "Embeddings cannot solve any analogies",
+        "Embeddings require labelled training data"
+      ],
+      "answer": 0,
+      "explanation": "The slides cite Bolukbasi et al. to show embeddings reflect cultural bias, which could lead to biased outcomes in tasks like hiring searches.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sent-6",
+      "question": "The Hearst pattern 'Xs such as Y' is given as an example of what?",
+      "options": [
+        "A readability formula component",
+        "A structured relational context indicating Y is a hyponym (type) of X",
+        "A dependency relation label",
+        "A negative sampling strategy"
+      ],
+      "answer": 1,
+      "explanation": "The slides note specific relational contexts like 'Xs such as Y' indicate Y is a type of X (a hyponym), citing Hearst 1992.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sent-7",
+      "question": "Why does measuring word association by raw co-occurrence counts cause problems?",
+      "options": [
+        "Counts cannot be computed for closed-class words",
+        "Words with very high overall frequency will dominate the measure",
+        "Counts ignore window size entirely",
+        "Rare words always score highest"
+      ],
+      "answer": 1,
+      "explanation": "The slides warn that with simple co-occurrence counts, words with very frequent overall occurrence rates will dominate, so baseline frequency must be controlled for.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sent-8",
+      "question": "Which variables do established readability formulae typically rely on?",
+      "options": [
+        "Few variables such as sentence length and word length in syllables or characters",
+        "Word embedding cosine similarity",
+        "Full syntactic parse trees of every sentence",
+        "Named entity counts per document"
+      ],
+      "answer": 0,
+      "explanation": "The slides say readability formulae use few variables: sentence length, word length in syllables/characters, type-token ratio, and lists of difficult words, calibrated to human judgments.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sent-9",
+      "question": "Which is listed as a drawback of established readability formulae?",
+      "options": [
+        "Components like word length may not be robust outside of English and many do not measure vocabulary difficulty directly",
+        "They only work on spoken transcripts",
+        "They require GPU training",
+        "They depend on dependency parsing"
+      ],
+      "answer": 0,
+      "explanation": "The slides note components from written orthography may not reflect spoken difficulty, word length may be unreliable outside English, and many do not measure vocabulary difficulty directly.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sent-10",
+      "question": "What is part-of-speech tagging defined as in the slides?",
+      "options": [
+        "Finding spans of proper names in text",
+        "Computing word similarity from embeddings",
+        "Mapping a sequence of words x1..xn to a sequence of POS tags y1..yn, one per word",
+        "Grouping words into noun phrases"
+      ],
+      "answer": 2,
+      "explanation": "POS tagging is assigning a part-of-speech to each word, i.e. mapping word sequence x1..xn to tag sequence y1..yn.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sent-11",
+      "question": "Which set are all closed-class (function) words?",
+      "options": [
+        "Adjectives, adverbs, participles, particles",
+        "Proper nouns, main verbs, interjections, numbers",
+        "Determiners, prepositions, conjunctions, pronouns",
+        "Nouns, verbs, adjectives, adverbs"
+      ],
+      "answer": 2,
+      "explanation": "Closed-class words have relatively fixed membership and grammatical function: determiners, prepositions, conjunctions, pronouns. Nouns, verbs, adjectives, adverbs are open class.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sent-12",
+      "question": "According to the slides, why can new words like 'iPhone' or 'to fax' be added easily?",
+      "options": [
+        "They are closed-class words with fixed membership",
+        "They are function words",
+        "They are open-class (content) words, which accept new members",
+        "They are interjections"
+      ],
+      "answer": 2,
+      "explanation": "Open-class words (nouns, verbs, etc.) readily accept new members, as with new nouns and verbs like iPhone or to fax.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sent-13",
+      "question": "The slides state roughly what percentage of word TYPES are ambiguous in English, and what this implies for TOKENS?",
+      "options": [
+        "About 60% of types are ambiguous and ~15% of tokens",
+        "About 15% of types are ambiguous, but those are common, so ~60% of tokens are ambiguous",
+        "About 85% of types are ambiguous and ~40% of tokens",
+        "About 15% of types and ~15% of tokens are ambiguous"
+      ],
+      "answer": 1,
+      "explanation": "Only ~15% of word types are ambiguous (85% unambiguous), but ambiguous types tend to be very common, so about 60% of tokens are ambiguous.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sent-14",
+      "question": "What is the 'most frequent class baseline' for POS tagging?",
+      "options": [
+        "Tag every word with the tag of its left neighbour",
+        "Use an HMM with uniform transition probabilities",
+        "Tag every word as the rarest possible tag",
+        "Tag every word with its most frequent tag, and tag unknown words as nouns"
+      ],
+      "answer": 3,
+      "explanation": "The baseline assigns each word its most frequent tag (unknown words tagged as nouns); it reaches about 92% on English.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sent-15",
+      "question": "What POS tagging accuracy do HMMs, CRFs, and BERT all roughly achieve on English, and what is the baseline?",
+      "options": [
+        "About 92% accuracy, with an 85% baseline",
+        "About 99% accuracy, with a 97% baseline",
+        "About 97% accuracy, with a 92% most-frequent-class baseline",
+        "About 85% accuracy, with a 60% baseline"
+      ],
+      "answer": 2,
+      "explanation": "Tag accuracy is about 97% (similar across HMMs, CRFs, BERT and human accuracy), while the most-frequent-class baseline is 92%.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sent-16",
+      "question": "In 'Janet will back the bill', which source of information best helps tag 'will' as AUX?",
+      "options": [
+        "The suffix -ly",
+        "Prior probability of the word/tag ('will' is usually an AUX)",
+        "That the next word is 'the'",
+        "Capitalization of the word"
+      ],
+      "answer": 1,
+      "explanation": "The slides list prior probabilities of word/tag as a source: 'will' is usually an AUX. Capitalization and suffixes are other cues used for different words.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sent-17",
+      "question": "Which information source explains tagging 'importantly' as an adverb (ADV)?",
+      "options": [
+        "The identity of the following word",
+        "The suffix -ly (morphology/wordshape)",
+        "Prior tag probability of the previous word",
+        "Capitalization"
+      ],
+      "answer": 1,
+      "explanation": "Morphology and wordshape cues include suffixes: -ly indicates ADV (e.g. importantly), and the un- prefix indicates ADJ (unable).",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sent-18",
+      "question": "Which four named entity tags are listed as the most common?",
+      "options": [
+        "PER, DATE, TIME, PRICE",
+        "NOUN, VERB, ADJ, ADV",
+        "B, I, O, E",
+        "PER, LOC, ORG, GPE"
+      ],
+      "answer": 3,
+      "explanation": "The most common 4 NER tags are PER (person), LOC (location), ORG (organization), and GPE (geo-political entity).",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sent-19",
+      "question": "Why is NER harder than POS tagging according to the slides?",
+      "options": [
+        "NER words are never ambiguous",
+        "NER has fewer tags available",
+        "NER has a segmentation problem because entities span multiple words and must be found and segmented",
+        "NER cannot use supervised learning"
+      ],
+      "answer": 2,
+      "explanation": "In POS tagging each word gets one tag with no segmentation, but in NER we must find and segment multi-word entity spans, plus handle type ambiguity.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sent-20",
+      "question": "In BIO tagging with n entity types, how many distinct tags are there in total?",
+      "options": [
+        "2n + 1",
+        "3n",
+        "2n",
+        "n + 1"
+      ],
+      "answer": 0,
+      "explanation": "There is 1 O tag, n B tags, and n I tags, giving 2n+1 total tags. B begins a span, I is inside, O is outside any span.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sent-21",
+      "question": "In dependency grammar, what does a dependency arrow connect?",
+      "options": [
+        "A head (governor) with a dependent (modifier), via a binary asymmetric relation",
+        "Two words that co-occur in the same window",
+        "A noun phrase to a verb phrase node",
+        "Two phrases of equal grammatical rank"
+      ],
+      "answer": 0,
+      "explanation": "Dependency syntax links lexical items by binary asymmetric typed relations; each arrow connects a head (governor) to a dependent (modifier), usually forming a tree (connected, acyclic, single-head).",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sent-22",
+      "question": "How do modern statistical parsers add a notion of 'head' to CFGs, which officially lack one?",
+      "options": [
+        "By using BIO tagging on constituents",
+        "Via hand-written phrasal head rules (e.g. the head of an NP is a noun/number/adjective)",
+        "By forbidding all VP nodes",
+        "By sampling heads proportionally to word frequency"
+      ],
+      "answer": 1,
+      "explanation": "CFGs officially have no head, but parsers (Charniak, Collins, Stanford) use hand-written head rules; these can extract a dependency parse from a CFG parse.",
+      "difficulty": "hard"
+    }
+  ]
+}

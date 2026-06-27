@@ -1,0 +1,43 @@
+{
+  "topic": "Lexical & Vector Semantics, Embeddings",
+  "chapter": "6",
+  "summary": "Vector semantics represents word meaning as a vector ('embedding') learned from distributional context, the standard model in NLP. It spans sparse count-based representations (term-document/term-context matrices weighted by tf-idf) and dense predictive embeddings learned by word2vec.",
+  "quickStudy": [
+    "Distributional hypothesis (Firth: 'know a word by the company it keeps'; Harris): words with similar contexts have similar meanings.",
+    "An embedding is a word represented as a vector in semantic space; similar words are nearby, enabling generalization to unseen-but-similar words.",
+    "tf-idf weights a word by term frequency times inverse document frequency, boosting distinctive words and damping overly frequent ones like 'the'.",
+    "Cosine is preferred over raw dot product because dot product favors long (frequent) vectors; cosine normalizes by length.",
+    "word2vec skip-gram with negative sampling (SGNS) learns short dense vectors by predicting whether a word is a context neighbor, not by counting.",
+    "Embeddings absorb cultural bias (e.g., 'man:computer programmer :: woman:homemaker'), which can propagate into downstream tasks like hiring."
+  ],
+  "keyConcepts": [
+    {"term": "Lemma vs sense", "def": "A lemma is the dictionary form of a word; a sense (or concept) is a meaning component. A lemma can be polysemous, having multiple senses."},
+    {"term": "Synonymy", "def": "Words with the same meaning in some or all contexts (couch/sofa). Perfect synonymy is essentially nonexistent; words differ by register, politeness, genre, etc."},
+    {"term": "Similarity vs relatedness", "def": "Similar words share an element of meaning (coffee/tea); related (associated) words co-occur via a semantic frame or field but need not be similar (coffee/cup)."},
+    {"term": "Antonymy", "def": "Senses opposite on only one feature of meaning while otherwise similar; can form binary oppositions, scalar opposites (long/short), or reversives (rise/fall)."},
+    {"term": "Distributional hypothesis", "def": "Meaning is defined by a word's distribution in language: its neighboring words or grammatical environments (Wittgenstein, Firth, Harris)."},
+    {"term": "Embedding", "def": "A representation of a word as a vector embedded into a semantic space; the standard representation of meaning used by every modern NLP algorithm."},
+    {"term": "Term-document matrix", "def": "Each document is a bag-of-words vector; the basis of information retrieval and document classification. Similar documents have similar vectors."},
+    {"term": "Term-context (word-word) matrix", "def": "Each word is represented by counts of words co-occurring near it; two words are similar in meaning if their context vectors are similar."},
+    {"term": "Dot product", "def": "A scalar similarity metric, high when two vectors share large values in the same dimensions, but it is biased toward long (frequent-word) vectors."},
+    {"term": "Cosine similarity", "def": "Dot product normalized by the product of vector lengths; ranges -1 to +1 generally, and 0 to 1 for non-negative term-term frequency vectors."},
+    {"term": "tf-idf", "def": "Weighting scheme multiplying term frequency by inverse document frequency to balance usefulness of frequent words against their lack of distinctiveness."},
+    {"term": "Sparse vs dense vectors", "def": "tf-idf/PMI vectors are long (|V|=20k-50k) and mostly zero (sparse); learned embeddings are short (50-1000) and mostly non-zero (dense)."},
+    {"term": "word2vec / SGNS", "def": "A fast predictive embedding method; skip-gram with negative sampling trains a logistic classifier to predict whether a word is a context neighbor."},
+    {"term": "Self-supervision", "def": "A word occurring near the target in the corpus acts as the gold 'correct answer', so word2vec needs no human labels."}
+  ],
+  "mustKnow": [
+    "Distributional hypothesis: a word's meaning is its distribution; Harris (1954) said words with almost identical environments are synonyms.",
+    "df_t is the number of documents term t occurs in (not collection frequency); idf = log(N / df_t) where N is total documents in the collection.",
+    "tf-idf = tf * idf: it boosts words that are frequent in a document but rare across documents, and a 'document' for tf-idf can be anything, even a paragraph.",
+    "Dot product is high when vectors share large dimensions but favors long vectors, so it overly favors frequent words like 'of', 'the', 'you'.",
+    "Cosine = (a . b) / (|a| |b|), the dot product normalized by vector lengths; this removes the length bias so it measures direction not magnitude.",
+    "Cosine: -1 = opposite directions, 0 = orthogonal, +1 = same direction; for non-negative term-term frequency vectors it ranges only 0 to 1.",
+    "Raw frequency is a bad representation because very frequent words (the, it, they) are uninformative about context, motivating tf-idf weighting.",
+    "Sparse vectors (tf-idf/PMI): length |V| = 20,000-50,000, mostly zero; dense embeddings: length 50-1000, mostly non-zero.",
+    "word2vec idea is to predict rather than count; we keep the learned classifier weights as the embeddings and throw the classifier away.",
+    "SGNS steps: take co-occurring (target, context) pairs as positive examples; for each positive grab k negative examples sampled by frequency; train logistic regression to assign P(+|w,c), with P(-|w,c) = 1 - P(+|w,c).",
+    "Learning goal: maximize similarity of positive (w, c_pos) pairs and minimize similarity of negative (w, c_neg) pairs, optimized via stochastic gradient descent.",
+    "Embeddings reflect cultural bias (man:computer programmer :: woman:homemaker; father:doctor :: mother:nurse), which can bias downstream uses like hiring searches."
+  ]
+}

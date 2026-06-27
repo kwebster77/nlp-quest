@@ -1,0 +1,318 @@
+{
+  "topic": "Lexical & Vector Semantics, Embeddings",
+  "source": "Revision2 / SLP3 Ch6",
+  "questions": [
+    {
+      "id": "vec-1",
+      "question": "In lexical semantics, what is a 'sense'?",
+      "options": [
+        "The grammatical category (part of speech) of a word",
+        "The written form of a word stripped of inflection",
+        "The frequency with which a word appears in a corpus",
+        "The meaning component of a word (its 'concept')"
+      ],
+      "answer": 3,
+      "explanation": "The slides define a sense (or 'concept') as the meaning component of a word; a lemma can be polysemous, having multiple senses.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "vec-2",
+      "question": "A lemma that has multiple senses (like 'mouse' meaning a rodent or a cursor device) is described as:",
+      "options": [
+        "synonymous",
+        "orthogonal",
+        "antonymous",
+        "polysemous"
+      ],
+      "answer": 3,
+      "explanation": "Lemmas can be polysemous, meaning they have multiple senses, as illustrated by 'mouse' having both a rodent and a device sense.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "vec-3",
+      "question": "According to the slides, why are there 'probably no examples of perfect synonymy'?",
+      "options": [
+        "Even words with identical meaning may differ in politeness, slang, register, or genre",
+        "Synonyms must occur in exactly the same documents",
+        "No two words ever share any element of meaning",
+        "Synonyms always belong to different parts of speech"
+      ],
+      "answer": 0,
+      "explanation": "The slides note that even when many aspects of meaning are identical, words may still differ based on politeness, slang, register, genre, etc., so perfect synonymy is unlikely.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "vec-4",
+      "question": "The Linguistic Principle of Contrast states that:",
+      "options": [
+        "A difference in form implies a difference in meaning",
+        "Frequent words carry less meaning than rare ones",
+        "Word meaning is fixed and independent of context",
+        "Opposite words must share all but one feature of meaning"
+      ],
+      "answer": 0,
+      "explanation": "The Principle of Contrast holds that a difference in form signals a difference in meaning, which underlies the claim that exact synonyms rarely exist.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "vec-5",
+      "question": "How do the slides distinguish word 'similarity' from word 'relatedness' (association)?",
+      "options": [
+        "There is no difference; the terms are interchangeable",
+        "Similar words share an element of meaning (coffee/tea); related words associate in any way, e.g. via a frame (coffee/cup)",
+        "Similarity applies only to nouns, relatedness only to verbs",
+        "Related words must be synonyms, while similar words must be antonyms"
+      ],
+      "answer": 1,
+      "explanation": "The slides give coffee/tea as similar (sharing meaning) and coffee/cup as related but not similar, linked via a semantic frame or field.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "vec-6",
+      "question": "A 'semantic field' is best described as:",
+      "options": [
+        "A set of words covering a particular domain that bear structured relations to each other (e.g. surgeon, scalpel, nurse)",
+        "A three-dimensional emotion space for a word",
+        "A list of perfect synonyms for a given lemma",
+        "The set of all documents a word occurs in"
+      ],
+      "answer": 0,
+      "explanation": "A semantic field is words covering a particular semantic domain with structured relations, such as the hospital field: surgeon, scalpel, nurse, anaesthetic.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "vec-7",
+      "question": "Per the slides, antonyms are senses that are opposite with respect to:",
+      "options": [
+        "Only one feature of meaning, while otherwise being very similar",
+        "Every feature of meaning, sharing nothing",
+        "Their part of speech only",
+        "Their document frequency"
+      ],
+      "answer": 0,
+      "explanation": "Antonyms differ on only one feature of meaning and are otherwise very similar; they can form binary oppositions, scalar opposites, or reversives like rise/fall.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "vec-8",
+      "question": "Osgood et al. (1957) proposed representing a word's connotation as a vector in 3-space using which three affective dimensions?",
+      "options": [
+        "Frequency, recency, and length",
+        "Synonymy, antonymy, and hyponymy",
+        "Tense, number, and gender",
+        "Valence, arousal, and dominance"
+      ],
+      "answer": 3,
+      "explanation": "The three affective dimensions are valence (pleasantness), arousal (intensity of emotion), and dominance (degree of control exerted).",
+      "difficulty": "medium"
+    },
+    {
+      "id": "vec-9",
+      "question": "The distributional hypothesis, captured by Firth's 'You shall know a word by the company it keeps,' means:",
+      "options": [
+        "Words derive meaning only from their phonetic form",
+        "Word meaning depends solely on its part of speech",
+        "A word's meaning is fixed by its dictionary definition alone",
+        "A word's meaning can be defined by its distribution, i.e. its neighboring words and grammatical environments"
+      ],
+      "answer": 3,
+      "explanation": "The distributional idea (Firth, Harris) defines a word's meaning by its distribution in language use: the words around it and its grammatical environments.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "vec-10",
+      "question": "In the ongchoi example, how could one infer that ongchoi is a leafy green like spinach or chard?",
+      "options": [
+        "Its three affective dimensions match those of spinach",
+        "It shares contexts (e.g. 'sauteed with garlic', 'leaves', 'delicious') with known leafy greens",
+        "It appears in exactly the same documents as spinach",
+        "It is a perfect synonym of spinach in the dictionary"
+      ],
+      "answer": 1,
+      "explanation": "Because ongchoi occurs in similar environments (with 'leaves', 'delicious', 'sauteed with garlic') as spinach, chard, and collard greens, we infer it is a leafy green.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "vec-11",
+      "question": "Why are embeddings advantageous over discrete word-identity features in tasks like sentiment analysis?",
+      "options": [
+        "Embeddings require an exact word match between training and test data",
+        "Embeddings eliminate the need for any training corpus",
+        "Embeddings store each word as a single binary feature",
+        "Similar words have similar vectors, so the model can generalize to similar but unseen words"
+      ],
+      "answer": 3,
+      "explanation": "Word-identity features need the exact same word in train and test; with embeddings a similar test vector lets the model generalize to similar but unseen words.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "vec-12",
+      "question": "In a term-document matrix used as a 'bag of words' representation:",
+      "options": [
+        "Only the most frequent word in each document is kept",
+        "Words are represented by their three affective dimensions",
+        "A document is a vector of word counts, and word order is ignored ('dog bites man' == 'man bites dog')",
+        "Each cell stores the cosine between two documents"
+      ],
+      "answer": 2,
+      "explanation": "The term-document (bag of words) matrix represents each document as a vector of words and discards word order, so reordered sentences are treated as equal.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "vec-13",
+      "question": "In a term-document matrix, what makes the two Shakespeare comedies' vectors similar to each other but different from the other plays?",
+      "options": [
+        "Comedies are written by a different author",
+        "Comedies use only three dimensions",
+        "Comedies have more occurrences of words like 'fool' and 'wit' and fewer of 'battle'",
+        "Comedies have far fewer total words"
+      ],
+      "answer": 2,
+      "explanation": "The slides note comedies share more 'fools' and 'wit' and fewer 'battles', making their document vectors similar to each other and distinct from histories/tragedies.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "vec-14",
+      "question": "In a word-word (term-context) matrix, two words are judged similar in meaning when:",
+      "options": [
+        "Their context vectors are similar",
+        "They appear in the same single document",
+        "They are listed as antonyms",
+        "They have the same number of letters"
+      ],
+      "answer": 0,
+      "explanation": "In the term-context matrix, similarity of meaning is captured by similarity of the words' context vectors.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "vec-15",
+      "question": "What is the dot product of two vectors, and why is it a useful similarity measure?",
+      "options": [
+        "The number of dimensions the two vectors share",
+        "A scalar that is high when the vectors have large values in the same dimensions",
+        "Always a value between -1 and +1 regardless of length",
+        "A vector pointing midway between the two vectors"
+      ],
+      "answer": 1,
+      "explanation": "The dot product is a scalar that tends to be high when both vectors have large values in the same dimensions, making it a useful similarity metric.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "vec-16",
+      "question": "Why is the raw dot product a poor similarity metric, motivating the use of cosine?",
+      "options": [
+        "It is always negative for non-negative inputs",
+        "It can only be computed for dense vectors",
+        "It favors long vectors, so frequent words (which have long vectors) are over-rewarded",
+        "It ignores dimensions where both vectors are large"
+      ],
+      "answer": 2,
+      "explanation": "The dot product is higher for longer vectors; frequent words like 'the' have long vectors, so raw dot product overly favors frequent words. Cosine normalizes for length.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "vec-17",
+      "question": "For a term-term matrix built from raw (non-negative) frequencies, what range does cosine similarity take?",
+      "options": [
+        "-1 to +1",
+        "-1 to 0",
+        "0 to 1",
+        "0 to the vector length"
+      ],
+      "answer": 2,
+      "explanation": "Cosine ranges from -1 to +1 in general, but since raw frequency values are non-negative, term-term cosine values fall in the 0 to 1 range.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "vec-18",
+      "question": "What 'paradox' motivates tf-idf weighting of co-occurrence counts?",
+      "options": [
+        "Documents must be exactly one paragraph long",
+        "Rare words are always more important than the words around them",
+        "Cosine and dot product always disagree",
+        "Frequency is informative (sugar near apricot), yet very frequent words like 'the' are uninformative about context"
+      ],
+      "answer": 3,
+      "explanation": "The slides pose a paradox: frequency is useful, but overly frequent words (the, it, they) are not informative, so tf-idf balances these constraints.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "vec-19",
+      "question": "Document frequency (df) of a term t is defined as:",
+      "options": [
+        "The number of documents that t occurs in",
+        "The total number of documents in the collection",
+        "The total count of t across all documents (collection frequency)",
+        "The number of times t occurs in the longest document"
+      ],
+      "answer": 0,
+      "explanation": "df is the number of documents a term occurs in (not the collection frequency, which is its total count across all documents). N is the total number of documents.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "vec-20",
+      "question": "Compared with tf-idf/PMI vectors, word2vec embeddings are:",
+      "options": [
+        "Long (length |V|) and sparse (most elements zero)",
+        "Short (length ~50-1000) and dense (most elements non-zero)",
+        "Always binary 0/1 vectors",
+        "Three-dimensional valence-arousal-dominance vectors"
+      ],
+      "answer": 1,
+      "explanation": "tf-idf/PMI vectors are long (|V|=20k-50k) and sparse; word2vec learns short (50-1000) dense vectors with mostly non-zero elements.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "vec-21",
+      "question": "What is the core 'big idea' that makes skip-gram with negative sampling (SGNS) self-supervised?",
+      "options": [
+        "The model counts co-occurrences rather than predicting them",
+        "Humans must annotate every positive pair before training",
+        "It requires a labeled sentiment corpus to learn vectors",
+        "A word c occurring near the target acts as the gold 'correct answer', so no human labels are needed"
+      ],
+      "answer": 3,
+      "explanation": "SGNS is self-supervised: a word that actually occurs near the target in the corpus serves as the gold positive example, removing the need for human labels.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "vec-22",
+      "question": "In skip-gram training, how are positive and negative examples obtained?",
+      "options": [
+        "Both positives and negatives are hand-labeled by annotators",
+        "Negatives are the k most frequent words in the corpus only",
+        "Positives are (target, context) pairs in the window; for each positive, k negatives are sampled by frequency from the lexicon",
+        "Positives are antonym pairs and negatives are synonym pairs"
+      ],
+      "answer": 2,
+      "explanation": "The target word and a neighboring context word form positive examples; for each positive, k negative examples are randomly sampled by frequency from the lexicon.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "vec-23",
+      "question": "What is the learning objective of word2vec (skip-gram), and how is it optimized?",
+      "options": [
+        "Maximize the cosine of all word pairs simultaneously",
+        "Count co-occurrences and normalize them by idf",
+        "Maximize similarity of positive (target, context) pairs and minimize it for negative pairs, using stochastic gradient descent",
+        "Minimize the document frequency of every word using closed-form least squares"
+      ],
+      "answer": 2,
+      "explanation": "Learning adjusts the embeddings to maximize similarity of positive pairs and minimize it for negative pairs, optimized with stochastic gradient descent.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "vec-24",
+      "question": "The analogy 'man : computer programmer :: woman : homemaker' produced by embeddings is used to illustrate that:",
+      "options": [
+        "Analogy tasks cannot be performed with embeddings",
+        "Embeddings can reflect cultural/gender bias, which may propagate into applications like hiring",
+        "Bias only appears in sparse tf-idf vectors, not dense ones",
+        "Embeddings are perfectly neutral representations of meaning"
+      ],
+      "answer": 1,
+      "explanation": "The slides show embeddings encode cultural bias (e.g. gendered occupation analogies), warning that algorithms using them, such as hiring searches, may introduce bias.",
+      "difficulty": "medium"
+    }
+  ]
+}

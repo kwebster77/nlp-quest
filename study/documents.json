@@ -1,0 +1,43 @@
+{
+  "topic": "Documents: Text Classification & Evaluation",
+  "chapter": "4,5",
+  "summary": "Covers supervised text classification with Multinomial Naive Bayes (bag-of-words, Bayes rule, smoothing, log-space computation) and how to evaluate classifiers using confusion matrices, precision, recall and F1 rather than accuracy.",
+  "quickStudy": [
+    "Text classification maps a document d to one of a fixed set of classes C; tasks include spam detection, sentiment, authorship, language ID, and can be binary, multiclass or multilabel.",
+    "Naive Bayes picks the MAP (most likely) class using Bayes rule, dropping the denominator, and represents documents as a bag of words.",
+    "Its two independence assumptions are bag-of-words (position doesn't matter) and conditional independence of feature probabilities given the class.",
+    "Use add-1 (Laplace) smoothing so unseen words don't force a zero probability; compute in log space (sum of logs) to avoid floating-point underflow.",
+    "Accuracy fails on imbalanced classes (the 'all negative pie' classifier scores 99.99% but is useless); use precision, recall and F1 instead.",
+    "F1 = 2PR/(P+R), the harmonic mean of precision and recall."
+  ],
+  "keyConcepts": [
+    {"term": "Text classification", "def": "Assigning a document to subject categories, topics, genres or labels (spam, sentiment, authorship, language). The problem can be multiclass or multilabel and hierarchical."},
+    {"term": "Supervised machine learning classifier", "def": "Learns a classifier gamma: d -> c from a training set of m hand-labeled documents (d1,c1)...(dm,cm). Examples include Naive Bayes, logistic regression, SVMs and k-NN."},
+    {"term": "Bag of words", "def": "A document representation that records word counts while ignoring word order/position. It is the simple representation Naive Bayes relies on."},
+    {"term": "Bayes' rule (MAP)", "def": "Naive Bayes chooses the maximum a posteriori class, the most likely class given the document, computed via Bayes rule. The denominator P(d) is dropped because it is constant across classes."},
+    {"term": "Prior and likelihood", "def": "The class is chosen from the prior P(c) (how often the class occurs) times the likelihood P(d|c) of the document features given the class."},
+    {"term": "Naive Bayes independence assumptions", "def": "Bag-of-words assumption (word position doesn't matter) plus conditional independence: feature probabilities P(xi|c) are assumed independent given the class c."},
+    {"term": "Multinomial Naive Bayes", "def": "Computes the class score as the prior times the product of P(word|class) over all word positions in the document, learned from word frequencies in a per-class mega-document."},
+    {"term": "Maximum likelihood estimation", "def": "First estimate of NB parameters using raw frequencies: P(c) from class proportions and P(w|c) as the fraction of times w appears among all words in that class's documents."},
+    {"term": "Laplace (add-1) smoothing", "def": "Adds 1 to every word count so no word gets zero probability; the denominator adds the vocabulary size |V|. Prevents a single unseen word from zeroing the whole class probability."},
+    {"term": "Binary Multinomial Naive Bayes", "def": "Clips word counts at 1 within each document (binarization is within-doc), capturing word occurrence rather than frequency, which works better for sentiment."},
+    {"term": "Confusion matrix", "def": "A table comparing the classifier's predicted labels against the gold (human) labels, giving true/false positives and negatives, from which accuracy, precision and recall are computed."},
+    {"term": "Precision and recall", "def": "Precision is the percent of selected items that are correct; recall is the percent of correct items that are selected. Unlike accuracy they are not fooled by 'just say negative' classifiers on imbalanced data."},
+    {"term": "F-measure / F1", "def": "The weighted harmonic mean of precision and recall. F1 is the special case with beta=1 (alpha=1/2): F1 = 2PR/(P+R)."},
+    {"term": "Sentiment lexicons", "def": "Pre-built word lists (e.g. MPQA Subjectivity Cues, General Inquirer) of positive/negative words used as features when labeled training data is sparse or unrepresentative."}
+  ],
+  "mustKnow": [
+    "Classification definition: input is a document d and a fixed set of classes C = {c1,...,cJ}; output is a predicted class c in C.",
+    "Naive Bayes: choose the class maximizing P(c) * product of P(xi|c); MAP means maximum a posteriori = most likely class, and P(d) is dropped as constant.",
+    "Two independence assumptions: (1) bag-of-words, position doesn't matter; (2) conditional independence of P(xi|c) given the class.",
+    "MLE estimates: P(cj) = fraction of docs in class cj; P(w|cj) = count of w in class cj's mega-document divided by total words in that class.",
+    "Add-1 smoothing: P(w|c) = (count(w,c) + 1) / (sum over all words of count + |V|), where |V| is the vocabulary size; fixes the zero-probability problem.",
+    "Work in log space: sum logs of probabilities instead of multiplying, because log(ab)=log(a)+log(b); avoids floating-point underflow and doesn't change class ranking, making NB a linear classifier.",
+    "Unknown words (in test but not training vocabulary) are simply ignored/removed; no unknown-word model is built because it doesn't help.",
+    "Stop words: most NB systems in practice use all words and do not use stopword lists, since removing them usually doesn't help.",
+    "Binary NB clips counts at 1 per document; occurrence matters more than frequency for sentiment, and binarization is within-doc (cross-doc counts can still exceed 1).",
+    "Negation handling baseline: prepend NOT_ to every word from a negation token up to the following punctuation.",
+    "Accuracy is misleading on imbalanced classes: a 'nothing is pie' classifier on 100 pie / 999,900 non-pie posts scores 99.99% but has terrible recall/precision.",
+    "Precision = TP/(TP+FP) (selected items that are correct); Recall = TP/(TP+FN) (correct items that are selected); F1 = 2PR/(P+R), the harmonic mean. For >2 classes, combine via micro- or macro-averaging."
+  ]
+}

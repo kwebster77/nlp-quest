@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NLP Quest — Exam Prep</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#5562ea">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="NLP Quest">
+<script>/* set theme before paint */(function(){try{var t=localStorage.getItem('nlp_theme')||((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<style>
+  :root,[data-theme="light"]{
+    --bg:#f3f4f7; --card:#ffffff; --track:#e7e9ef;
+    --txt:#1b2330; --muted:#69748a; --line:#e4e7ee;
+    --accent:#5562ea; --accent2:#8b5cf6; --accent-soft:#eef0fe;
+    --ok:#15a34a; --ok-soft:#e7f7ed; --bad:#dc2626; --bad-soft:#fdeaea;
+    --warn:#d97706; --warn-soft:#fbf0db; --gold:#d99826; --flame:#f0883e;
+    --shadow:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08);
+    --shadow-md:0 4px 14px rgba(16,24,40,.10); --shadow-lg:0 14px 40px rgba(16,24,40,.16);
+  }
+  [data-theme="dark"]{
+    --bg:#0e1320; --card:#181e2d; --track:#262d3f;
+    --txt:#e9edf4; --muted:#98a3b6; --line:#283041;
+    --accent:#7f8cff; --accent2:#a78bfa; --accent-soft:#222a40;
+    --ok:#3fcf6b; --ok-soft:#15321f; --bad:#f1606e; --bad-soft:#3a1d22;
+    --warn:#f0b03e; --warn-soft:#3a2f15; --gold:#f3c44d; --flame:#f5a35b;
+    --shadow:0 1px 2px rgba(0,0,0,.4); --shadow-md:0 6px 20px rgba(0,0,0,.45); --shadow-lg:0 16px 44px rgba(0,0,0,.55);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;-webkit-font-smoothing:antialiased;transition:background .25s,color .25s}
+  .wrap{max-width:760px;margin:0 auto;padding:16px 18px 90px}
+  .center{text-align:center}.muted{color:var(--muted)}.hide{display:none!important}
+  a{color:var(--accent)}
+
+  /* icons */
+  svg.lucide{width:18px;height:18px;vertical-align:-3px;flex:none;stroke-width:2}
+  h1 svg.lucide{width:22px;height:22px;color:var(--accent);vertical-align:-4px}
+  .streak svg.lucide{width:16px;height:16px;color:var(--flame)}
+  .streak:not(.active) svg.lucide{color:var(--muted)}
+  .wicon svg.lucide{width:22px;height:22px}
+  .badge svg.lucide{width:24px;height:24px;color:var(--muted)}
+  .badge.on svg.lucide{color:var(--gold)}
+  .btn-primary svg.lucide,.heroBtn svg.lucide{width:18px;height:18px}
+  .mustlist li svg.lucide{width:17px;height:17px;color:var(--ok);margin-top:4px}
+  .qbox li svg.lucide{width:16px;height:16px;color:var(--accent);margin-top:4px}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:8px 0 14px}
+  h1{font-size:1.2rem;margin:0;letter-spacing:-.2px;display:flex;align-items:center;gap:9px;font-weight:800}
+  .iconbtn{width:38px;height:38px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;color:var(--txt);transition:.15s;text-decoration:none}
+  .iconbtn:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+  .lvlbadge{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.85rem;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;flex:none;box-shadow:var(--shadow)}
+  .streak{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:.9rem;background:var(--card);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+  .streak.active svg.lucide{animation:flick 1.6s ease-in-out infinite}
+  @keyframes flick{50%{transform:scale(1.18) rotate(-6deg)}}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;box-shadow:var(--shadow)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .spread{justify-content:space-between}
+  button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--txt);padding:11px 18px;border-radius:12px;transition:.15s;font-weight:600}
+  button:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+  button:active{transform:translateY(1px)}
+  button:disabled{opacity:.5;cursor:default;transform:none;color:var(--muted);background:var(--card);border-color:var(--line)}
+  .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;color:#fff;box-shadow:var(--shadow-md);display:inline-flex;align-items:center;justify-content:center;gap:8px}
+  .btn-primary:hover{color:#fff;filter:brightness(1.07);background:linear-gradient(135deg,var(--accent),var(--accent2))}
+  .btn-ghost{background:transparent}
+  .backbtn{background:transparent;border:none;color:var(--muted);font-weight:600;padding:6px 4px;display:inline-flex;align-items:center;gap:6px}
+  .backbtn:hover{background:transparent;color:var(--accent)}
+  .pill{font-size:.72rem;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:600}
+  .pill.plain{background:transparent;border:1px solid var(--line);color:var(--muted);font-weight:500}
+  kbd{background:var(--card);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;font-size:.8rem}
+  h3{margin:0 0 2px;font-size:1.05rem;font-weight:700;display:flex;align-items:center;gap:8px}
+  h3 svg.lucide{width:19px;height:19px;color:var(--accent)}
+  .sectlabel{font-size:.7rem;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .sectlabel svg.lucide{width:14px;height:14px}
+
+  .xpbar,.goalbar,.bar{height:9px;border-radius:999px;background:var(--track);overflow:hidden}
+  .xpbar>span{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .6s cubic-bezier(.2,.8,.2,1)}
+  .goalbar{height:8px;flex:1}.goalbar>span{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--ok),#46d699);transition:width .5s}
+  .goal{display:flex;align-items:center;gap:12px;font-size:.85rem}
+
+  .hero{background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;color:#fff;box-shadow:var(--shadow-md)}
+  .hero h3,.hero .sectlabel{color:#fff}.hero .sectlabel{opacity:.9}.hero h3 svg.lucide{color:#fff}
+  .hero .goal{color:#fff}.hero .goalbar{background:rgba(255,255,255,.25)}
+  .heroBtn{width:100%;padding:15px;font-size:1.05rem;margin-top:14px;background:#fff;color:var(--accent);border:none;font-weight:800;display:flex;justify-content:center;align-items:center;gap:9px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+  .heroBtn:hover{background:#fff;color:var(--accent);filter:brightness(1)}
+
+  .widgets{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .widget{display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:left;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);min-height:128px;transition:.15s;color:var(--txt)}
+  .widget:hover:not(:disabled){border-color:var(--accent);transform:translateY(-3px);box-shadow:var(--shadow-md);background:var(--card);color:var(--txt)}
+  .widget:disabled{opacity:.55}
+  .widget.wide{grid-column:1 / -1;min-height:auto;flex-direction:row;align-items:center;gap:14px}
+  .wicon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:2px}
+  .wi-blue{background:var(--accent-soft);color:var(--accent)} .wi-amber{background:var(--warn-soft);color:var(--warn)}
+  .wi-violet{background:var(--accent-soft);color:var(--accent2)} .wi-red{background:var(--bad-soft);color:var(--bad)}
+  .wi-green{background:var(--ok-soft);color:var(--ok)} .wi-gold{background:var(--warn-soft);color:var(--gold)}
+  .wt{font-weight:700;font-size:1rem}
+  .wd{font-size:.78rem;color:var(--muted);line-height:1.35}
+  .wbadge{margin-top:auto;font-size:.74rem;font-weight:700;color:var(--accent)}
+  .widget.wide .wbadge{margin:0}
+  @media(max-width:380px){.widgets{grid-template-columns:1fr}}
+
+  .topicbars{display:flex;flex-direction:column;gap:4px;margin-top:12px}
+  .topicbar{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;border:none;padding:9px 8px;border-radius:10px;font-weight:600;color:var(--txt)}
+  .topicbar:hover{background:var(--accent-soft);color:var(--txt)}
+  .tb-name{flex:0 0 auto;width:150px;font-size:.88rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:flex;align-items:center;gap:5px}
+  .tb-name svg.lucide{width:14px;height:14px;color:var(--gold)}
+  .tb-track{flex:1;height:9px;border-radius:999px;background:var(--track);overflow:hidden}
+  .tb-track>span{display:block;height:100%;border-radius:999px;transition:width .5s}
+  .tb-pct{flex:0 0 auto;width:38px;text-align:right;font-size:.82rem;font-weight:700;color:var(--muted)}
+  @media(max-width:480px){.tb-name{width:104px;font-size:.8rem}}
+
+  .badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .badge{width:52px;height:52px;border-radius:13px;display:grid;place-items:center;position:relative;background:var(--track);border:1px solid var(--line);opacity:.55;transition:.2s}
+  .badge.on{opacity:1;background:var(--accent-soft);border-color:var(--gold)}
+  .badge .tt{position:absolute;bottom:118%;left:50%;transform:translateX(-50%);background:var(--txt);color:var(--bg);padding:6px 10px;border-radius:8px;font-size:.72rem;white-space:nowrap;opacity:0;pointer-events:none;transition:.15s;z-index:9;box-shadow:var(--shadow-md)}
+  .badge:hover .tt{opacity:1}
+
+  /* study */
+  .crumb{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.85rem}
+  .studycard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:15px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--shadow);margin:10px 0;color:var(--txt);transition:.15s}
+  .studycard:hover{border-color:var(--accent);transform:translateY(-2px);background:var(--card);color:var(--txt)}
+  .studycard .wicon{background:var(--accent-soft);color:var(--accent)}
+  .studycard .meta2{font-size:.78rem;color:var(--muted);margin-top:2px}
+  .h4{font-size:.95rem;font-weight:700;margin:20px 0 6px;display:flex;align-items:center;gap:7px}
+  .h4 svg.lucide{width:17px;height:17px;color:var(--accent)}
+  .qbox{background:var(--accent-soft);border-radius:12px;padding:12px 16px;margin-top:8px}
+  .qbox ul{list-style:none;margin:0;padding:0}
+  .qbox li{display:flex;gap:9px;padding:5px 0;font-size:.92rem;align-items:flex-start}
+  .concept{padding:11px 0;border-bottom:1px solid var(--line)}
+  .concept:last-child{border:none}
+  .concept .term{font-weight:700;color:var(--accent)}
+  .concept .def{font-size:.92rem;color:var(--txt)}
+  .mustlist{list-style:none;padding:0;margin:6px 0 0}
+  .mustlist li{display:flex;gap:9px;padding:6px 0;align-items:flex-start;font-size:.92rem}
+  .booklink{font-size:.84rem;font-weight:600}
+
+  .grid{display:grid;gap:9px}
+  label.topic{display:flex;align-items:center;gap:10px;padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:var(--card);cursor:pointer;font-size:.9rem;transition:.12s}
+  label.topic:hover{border-color:var(--accent)}
+  label.topic input{accent-color:var(--accent);width:17px;height:17px}
+  .opt{display:block;width:100%;text-align:left;padding:14px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);margin:9px 0;transition:.12s;font-weight:500;color:var(--txt)}
+  .opt:hover:not(.locked){border-color:var(--accent);background:var(--accent-soft);color:var(--txt)}
+  .opt .key{display:inline-block;width:25px;height:25px;line-height:25px;text-align:center;border-radius:7px;background:var(--accent-soft);color:var(--accent);margin-right:11px;font-weight:700;font-size:.85rem}
+  .opt.correct{border-color:var(--ok);background:var(--ok-soft);animation:pop .35s}
+  .opt.correct .key{background:var(--ok);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--bad-soft);animation:shake .4s}
+  .opt.wrong .key{background:var(--bad);color:#fff}
+  .kofi-btn{display:inline-flex;align-items:center;gap:8px;background:#ff5e5b;color:#fff;font-weight:700;padding:11px 20px;border-radius:12px;border:none;cursor:pointer;text-decoration:none;box-shadow:var(--shadow-md);transition:.15s}
+  .kofi-btn:hover{filter:brightness(1.07);color:#fff;transform:translateY(-1px);background:#ff5e5b}
+  .kofi-btn svg.lucide{width:18px;height:18px;color:#fff}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:80;display:flex;align-items:center;justify-content:center;padding:16px;animation:fade .2s}
+  .modal-card{background:var(--card);border-radius:18px;box-shadow:var(--shadow-lg);max-width:420px;width:100%;max-height:92vh;overflow:auto;position:relative;padding:12px}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 10px;font-weight:700}
+  .modal-close{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;border:1px solid var(--line);background:var(--card);cursor:pointer;color:var(--txt)}
+  .modal-close:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+  #kofiFrame{border:none;width:100%;height:600px;border-radius:12px;background:#f9f9f9}
+  .opt.locked{cursor:default}
+  .opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+  .opt.sel .key{background:var(--accent);color:#fff}
+  .opt.miss{border-color:var(--ok);border-style:dashed}
+  #numIn{width:100%;font:inherit;background:var(--card);color:var(--txt);border:1.5px solid var(--line);border-radius:12px;padding:13px 15px}
+  #numIn:focus{outline:none;border-color:var(--accent)}
+  #numIn:disabled{opacity:.8}
+  .hint{font-size:.78rem;color:var(--muted);margin:0 0 8px;font-weight:600}
+  @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.02)}100%{transform:scale(1)}}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+  .explain{margin-top:14px;padding:13px 15px;border-radius:11px;background:var(--accent-soft);font-size:.93rem;animation:fade .3s}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .explain b{color:var(--accent)}
+  .qtext{font-size:1.12rem;font-weight:600;margin:8px 0 16px;white-space:pre-wrap}
+  .meta{color:var(--muted);font-size:.8rem;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .bar{margin:12px 0 6px}
+  .bar>span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
+  .toolbar{position:sticky;top:0;background:var(--bg);z-index:5;padding:12px 0 6px;margin:-6px 0 0}
+  .timer{font-variant-numeric:tabular-nums;font-weight:700}
+  .combo{font-weight:800;color:var(--gold);display:inline-flex;align-items:center;gap:4px}
+  .combo.bump{animation:bump .3s}
+  @keyframes bump{0%{transform:scale(1)}50%{transform:scale(1.35)}100%{transform:scale(1)}}
+
+  .xpfloat{position:fixed;font-weight:800;color:var(--gold);pointer-events:none;z-index:60;animation:rise 1s ease-out forwards}
+  @keyframes rise{0%{opacity:0;transform:translateY(10px) scale(.8)}15%{opacity:1}100%{opacity:0;transform:translateY(-46px) scale(1.1)}}
+  .toast{position:fixed;left:50%;top:20px;transform:translateX(-50%) translateY(-130%);z-index:70;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:700;padding:12px 22px;border-radius:13px;box-shadow:var(--shadow-lg);transition:transform .45s cubic-bezier(.2,1.2,.3,1);max-width:90%;display:flex;align-items:center;gap:8px}
+  .toast svg.lucide{width:18px;height:18px}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+
+  .topic-stat{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+  .topic-stat:last-child{border:none}
+  select,input[type=number]{font:inherit;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+  .big{font-size:2.7rem;font-weight:800;margin:6px 0}
+  .score-good{color:var(--ok)}.score-mid{color:var(--warn)}.score-bad{color:var(--bad)}
+  .tag{font-size:.7rem;text-transform:uppercase;letter-spacing:.5px}
+  .footnote{color:var(--muted);font-size:.78rem;text-align:center;margin-top:24px}
+  canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:55}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div id="toast" class="toast"></div>
+<div id="kofiModal" class="modal hide">
+  <div class="modal-card">
+    <div class="modal-head"><span>Support this project</span><button class="modal-close" id="kofiClose" title="Close"><i data-lucide="x"></i></button></div>
+    <iframe id="kofiFrame" title="Support on Ko-fi" loading="lazy"></iframe>
+    <p class="muted center" style="font-size:.74rem;margin:8px 4px 2px">Secure donation handled by Ko-fi. Having trouble? <a id="kofiExternal" href="#" target="_blank" rel="noopener">open on ko-fi.com</a></p>
+  </div>
+</div>
+<div class="wrap">
+  <header class="topbar">
+    <h1><i data-lucide="brain-circuit"></i> NLP Quest</h1>
+    <div class="row" style="gap:8px">
+      <div class="lvlbadge" id="lvlBadge">1</div>
+      <div class="streak" id="streakBox"><i data-lucide="flame"></i><span id="streakNum">0</span></div>
+      <a class="iconbtn" href="https://web.stanford.edu/~jurafsky/slp3/" target="_blank" rel="noopener" title="Open the textbook (SLP3)"><i data-lucide="book-open"></i></a>
+      <button class="iconbtn" id="themeToggle" title="Toggle light / dark"><i data-lucide="moon"></i></button>
+    </div>
+  </header>
+
+  <!-- ============ HOME ============ -->
+  <div id="home">
+    <div class="card">
+      <div class="row spread" style="font-size:.86rem;margin-bottom:8px"><span><b id="lvlName">Novice</b></span><span class="muted" id="xpText">0 / 200 XP</span></div>
+      <div class="xpbar"><span id="xpFill"></span></div>
+    </div>
+
+    <div class="card hero">
+      <div class="sectlabel"><i data-lucide="zap"></i> Smart review · adapts to you</div>
+      <h3>Today's session</h3>
+      <div class="goal" style="margin-top:12px"><span><i data-lucide="target"></i> Daily goal</span><div class="goalbar"><span id="goalFill"></span></div><span id="goalText" style="opacity:.9">0 / 10</span></div>
+      <button class="heroBtn" id="quickStart">Start daily review (10) <i data-lucide="play"></i></button>
+    </div>
+
+    <div class="sectlabel" style="margin:18px 2px 0">Practice modes</div>
+    <div class="widgets">
+      <button class="widget" data-act="practice"><div class="wicon wi-blue"><i data-lucide="book-open"></i></div><div class="wt">Practice</div><div class="wd">Instant feedback &amp; explanations. Learn at your own pace.</div></button>
+      <button class="widget" data-act="lightning"><div class="wicon wi-amber"><i data-lucide="zap"></i></div><div class="wt">Lightning round</div><div class="wd">Go fast for double XP — combos are everything.</div></button>
+      <button class="widget" data-act="exam"><div class="wicon wi-violet"><i data-lucide="timer"></i></div><div class="wt">Exam simulation</div><div class="wd">Timed mock, answers revealed at the end.</div></button>
+      <button class="widget" data-act="drill" id="drillWidget"><div class="wicon wi-red"><i data-lucide="target"></i></div><div class="wt">Drill mistakes</div><div class="wd">Re-test only the questions you've missed.</div><div class="wbadge" id="drillBadge"></div></button>
+    </div>
+
+    <div class="sectlabel" style="margin:18px 2px 0">Exam &amp; revision</div>
+    <div class="widgets">
+      <button class="widget wide" data-act="exam-paper"><div class="wicon wi-gold"><i data-lucide="file-text"></i></div><div style="flex:1"><div class="wt">Professor's practice exam</div><div class="wd">The real past paper, run as a timed mock.</div></div><div class="wbadge" id="examPaperBadge"></div></button>
+      <button class="widget wide" data-act="study"><div class="wicon wi-green"><i data-lucide="graduation-cap"></i></div><div style="flex:1"><div class="wt">Study notes</div><div class="wd">Key concepts &amp; must-knows — no questions, just learning.</div></div><div class="wbadge" id="studyBadge"></div></button>
+      <button class="widget wide" data-act="progress"><div class="wicon wi-blue"><i data-lucide="bar-chart-3"></i></div><div style="flex:1"><div class="wt">Progress &amp; achievements</div><div class="wd">Topic mastery, badges and your stats.</div></div><div class="wbadge" id="progressBadge"></div></button>
+    </div>
+    <div class="center" id="kofiSlot" style="margin-top:20px"></div>
+    <p class="footnote">Questions auto-generated from the lecture decks &amp; <a href="https://web.stanford.edu/~jurafsky/slp3/" target="_blank" rel="noopener">SLP3</a> — trust the slides if anything looks off. <span id="qcount"></span></p>
+  </div>
+
+  <!-- ============ SETUP ============ -->
+  <div id="setup" class="hide">
+    <button class="backbtn" data-home><i data-lucide="arrow-left"></i> Back</button>
+    <div class="card">
+      <div class="row" style="gap:12px;align-items:center"><div class="wicon wi-blue" id="setupIcon"><i data-lucide="book-open"></i></div>
+        <div><h3 id="setupTitle">Practice</h3><p class="muted" id="setupDesc" style="margin:0;font-size:.85rem"></p></div></div>
+      <div style="margin-top:16px"><div class="row spread"><span class="sectlabel">Topics</span>
+          <span class="row" style="gap:6px"><button class="btn-ghost" id="selAll" style="padding:5px 11px;font-size:.8rem">All</button>
+          <button class="btn-ghost" id="selNone" style="padding:5px 11px;font-size:.8rem">None</button></span></div>
+        <div id="topicList" class="grid" style="margin-top:10px"></div></div>
+      <div class="row" style="margin-top:16px;gap:18px">
+        <label class="row" style="gap:8px">Questions:<select id="numQ"><option>10</option><option selected>20</option><option>30</option><option>40</option><option value="0">All</option></select></label>
+        <label class="row" style="gap:8px" id="timeWrap">Minutes:<input type="number" id="examMin" value="20" min="1" max="180" style="width:74px"></label>
+        <label class="row" style="gap:8px"><input type="checkbox" id="shuffleOpts" checked style="accent-color:var(--accent)"> shuffle options</label>
+      </div>
+      <button class="btn-primary" id="setupStart" style="margin-top:16px;width:100%">Start <i data-lucide="play"></i></button>
+    </div>
+  </div>
+
+  <!-- ============ STUDY LIST ============ -->
+  <div id="study" class="hide">
+    <button class="backbtn" data-home><i data-lucide="arrow-left"></i> Back</button>
+    <div class="card">
+      <h3><i data-lucide="graduation-cap"></i> Study notes</h3>
+      <p class="muted" style="font-size:.85rem;margin:4px 0 0">Pick a topic for key concepts, must-knows and a quick-study summary. Links straight to the textbook chapter.</p>
+    </div>
+    <div id="studyList"></div>
+  </div>
+
+  <!-- ============ STUDY TOPIC ============ -->
+  <div id="studyTopic" class="hide">
+    <button class="backbtn" data-back="study"><i data-lucide="arrow-left"></i> All topics</button>
+    <div id="studyTopicBody"></div>
+  </div>
+
+  <!-- ============ EXAM PAPER ============ -->
+  <div id="exampaper" class="hide">
+    <button class="backbtn" data-home><i data-lucide="arrow-left"></i> Back</button>
+    <div id="examPaperBody"></div>
+  </div>
+
+  <!-- ============ PROGRESS ============ -->
+  <div id="progress" class="hide">
+    <button class="backbtn" data-home><i data-lucide="arrow-left"></i> Back</button>
+    <div class="card">
+      <div class="row spread"><h3><i data-lucide="bar-chart-3"></i> Topic mastery</h3><span class="muted" style="font-size:.8rem" id="overallMastery"></span></div>
+      <div class="topicbars" id="rings"></div>
+      <p class="muted" style="font-size:.78rem;margin:10px 2px 0">Tap a topic to practise just that one.</p>
+    </div>
+    <div class="card"><h3><i data-lucide="trophy"></i> Achievements <span class="muted" style="font-weight:400;font-size:.85rem" id="achCount"></span></h3><div class="badges" id="badges"></div></div>
+    <div class="card"><div class="row spread"><div style="font-size:.9rem"><b id="statAnswered">0</b> answered · <b id="statAcc">—</b> accuracy · best streak <b id="statBest">0</b>d</div>
+      <button class="btn-ghost" id="resetStats" style="font-size:.78rem;padding:6px 11px">Reset</button></div></div>
+  </div>
+
+  <!-- ============ QUIZ ============ -->
+  <div id="quiz" class="hide">
+    <div class="toolbar row spread">
+      <button class="btn-ghost" id="quitBtn" style="padding:7px 12px"><i data-lucide="x"></i></button>
+      <span class="meta"><span id="progLabel"></span><span class="combo hide" id="comboBox"></span><span class="timer hide" id="timer"></span><span class="pill" id="modePill"></span></span>
+    </div>
+    <div class="bar"><span id="progBar" style="width:0%"></span></div>
+    <div class="card">
+      <div class="meta" style="margin-bottom:6px"><span class="pill" id="qTopic"></span><span id="qDiff"></span></div>
+      <div class="qtext" id="qText"></div><div id="opts"></div><div class="explain hide" id="explain"></div>
+    </div>
+    <div class="row spread"><span class="meta" id="scoreLive"></span><button class="btn-primary" id="nextBtn">Next <i data-lucide="arrow-right"></i></button></div>
+    <p class="footnote">Keys: <kbd>1</kbd>–<kbd>4</kbd> answer · <kbd>Enter</kbd> next</p>
+  </div>
+
+  <!-- ============ RESULTS ============ -->
+  <div id="results" class="hide">
+    <div class="card center">
+      <div class="muted tag">Your score</div><div class="big" id="finalScore"></div><div id="finalMsg" class="muted"></div>
+      <div class="bar" style="height:9px"><span id="finalBar"></span></div>
+      <div class="row center" style="justify-content:center;gap:18px;margin-top:12px"><span><b id="xpEarned">0</b> XP</span><span>best combo <b id="bestCombo">0</b></span></div>
+    </div>
+    <div class="card"><div class="row spread"><h3>By topic</h3><button class="btn-ghost" id="shareBtn" style="font-size:.82rem;padding:7px 13px"><i data-lucide="copy"></i> Copy result</button></div>
+      <div id="topicBreakdown" style="margin-top:12px"></div></div>
+    <div class="card"><h3>Review your answers</h3><div id="reviewList" style="margin-top:12px"></div></div>
+    <div class="row center" style="justify-content:center;gap:12px"><button class="btn-primary" id="againBtn">Back to menu</button><button id="retryWrong" class="hide">Retry the ones I missed</button></div>
+  </div>
+</div>
+
+<script src="questions.js"></script>
+<script src="practice-exam.js"></script>
+<script src="study.js"></script>
+<script src="lucide.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+  const LS="nlp_quest_v2", THEME_KEY="nlp_theme", DAILY_GOAL=10, XP_PER_LEVEL=200;
+  const LEVELS=["Novice","Apprentice","Tokenizer","Embedder","Attention Head","Transformer","Fine-Tuner","Aligned Mind","NLP Sage"];
+  const BOOK="https://web.stanford.edu/~jurafsky/slp3/";
+  // ── Ko-fi: put your Ko-fi username here (the part after ko-fi.com/). Leave "" to hide the button. ──
+  const KOFI="kwebster77";
+  function paint(){try{lucide.createIcons();}catch(e){}}
+  function ic(n){return '<i data-lucide="'+n+'"></i>';}
+  function esc(s){return String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));}
+  function chapHref(n){return BOOK+encodeURIComponent(n)+".pdf";}
+  function chapterLinks(ch){if(!ch)return "";return ch.split(",").map(x=>x.trim()).filter(Boolean)
+    .map(n=>`<a href="${chapHref(n)}" target="_blank" rel="noopener">Ch ${esc(n)} ↗</a>`).join(" · ");}
+  function chaptersFromText(t){const set=new Set();(String(t||"").match(/Ch ?\d+(?:-\d+)?/g)||[]).forEach(s=>(s.match(/\d+/g)||[]).forEach(n=>set.add(n)));return [...set];}
+
+  const ALL=[];
+  QUESTION_BANKS.forEach((b,bi)=>b.questions.forEach(q=>ALL.push(Object.assign({},q,{topic:b.topic,source:b.source,uid:(q.id||("q"+bi+"-"+ALL.length))}))));
+  $("#qcount").textContent="· "+ALL.length+" questions total";
+  const HAS_PE=(typeof PRACTICE_EXAM!=="undefined")&&PRACTICE_EXAM&&Array.isArray(PRACTICE_EXAM.questions);
+  const PE=(HAS_PE?PRACTICE_EXAM.questions:[]).map((q,i)=>Object.assign({},q,{topic:"Practice Exam",source:(HAS_PE&&PRACTICE_EXAM.source)||"Practice exam",uid:"pe-"+i,explanation:q.explanation||""}));
+  const STUDY_DATA=(typeof STUDY!=="undefined"&&Array.isArray(STUDY))?STUDY:[];
+
+  function setTheme(t){document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem(THEME_KEY,t)}catch(e){}
+    $("#themeToggle").innerHTML=t==="dark"?ic("sun"):ic("moon");paint();}
+  setTheme(document.documentElement.getAttribute("data-theme")||"light");
+  $("#themeToggle").onclick=()=>setTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark");
+
+  function fresh(){return{xp:0,best:0,streak:0,lastDay:null,goalDay:null,goalCount:0,answered:0,correct:0,box:{},seen:{},cwrong:{},ach:{},bestCombo:0}}
+  let S=load();
+  function load(){try{return Object.assign(fresh(),JSON.parse(localStorage.getItem(LS)))}catch(e){return fresh()}}
+  function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+  function today(){const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+  function yesterday(){const d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+  function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+  function levelInfo(){const lvl=Math.floor(S.xp/XP_PER_LEVEL);return{lvl:lvl+1,name:LEVELS[Math.min(lvl,LEVELS.length-1)],into:S.xp-lvl*XP_PER_LEVEL,pct:100*(S.xp-lvl*XP_PER_LEVEL)/XP_PER_LEVEL}}
+  function topicMastery(t){const qs=ALL.filter(q=>q.topic===t);const m=qs.filter(q=>(S.box[q.uid]||0)>=4).length;return{n:qs.length,m,pct:qs.length?Math.round(100*m/qs.length):0}}
+  function wrongPool(){return ALL.filter(q=>(S.cwrong[q.uid]||0)>0)}
+
+  // ---- routing ----
+  function show(id){["home","setup","study","studyTopic","exampaper","progress","quiz","results"].forEach(x=>$("#"+x).classList.toggle("hide",x!==id));window.scrollTo(0,0);}
+  const TITLES={home:"Home",practice:"Practice",lightning:"Lightning round",exam:"Exam simulation",study:"Study notes","exam-paper":"Practice exam",progress:"Progress",quiz:"Quiz",results:"Results"};
+  function nav(h){if((location.hash.slice(1)||"home")===h)route();else location.hash=h;}
+  function route(){let h=location.hash.slice(1)||"home";clearTimeout(timerId);
+    if(h==="practice"||h==="lightning"||h==="exam")renderSetup(h);
+    else if(h==="study"){renderStudyList();show("study");}
+    else if(h.indexOf("study-")===0){renderStudyTopic(parseInt(h.slice(6),10)||0);show("studyTopic");}
+    else if(h==="exam-paper"){renderExamPaper();show("exampaper");}
+    else if(h==="progress"){renderProgress();show("progress");}
+    else if(h==="quiz"){if(!sess){location.replace("#home");return;}show("quiz");if(sess.mode==="exam")tick();}
+    else if(h==="results"){if(!sess){location.replace("#home");return;}show("results");}
+    else{h="home";renderHome();show("home");}
+    document.title="NLP Quest — "+(TITLES[h]||(h.indexOf("study-")===0?"Study":"Home"));paint();}
+  window.addEventListener("hashchange",route);
+  $$("[data-home]").forEach(b=>b.onclick=()=>nav("home"));
+  $$("[data-back]").forEach(b=>b.onclick=()=>nav(b.dataset.back));
+
+  function updateHeader(){const L=levelInfo();$("#lvlBadge").textContent=L.lvl;
+    if(S.lastDay&&S.lastDay!==today()&&S.lastDay!==yesterday()){S.streak=0;save();}
+    $("#streakNum").textContent=S.streak;$("#streakBox").classList.toggle("active",S.streak>0);}
+
+  function renderHome(){
+    updateHeader();const L=levelInfo();
+    $("#lvlName").textContent="Level "+L.lvl+" · "+L.name;$("#xpText").textContent=L.into+" / "+XP_PER_LEVEL+" XP";$("#xpFill").style.width=L.pct+"%";
+    if(S.goalDay!==today()){S.goalDay=today();S.goalCount=0;save();}
+    $("#goalFill").style.width=Math.min(100,100*S.goalCount/DAILY_GOAL)+"%";
+    $("#goalText").textContent=Math.min(S.goalCount,DAILY_GOAL)+" / "+DAILY_GOAL+(S.goalCount>=DAILY_GOAL?" ✓":"");
+    const wc=wrongPool().length;$("#drillWidget").disabled=wc===0;$("#drillBadge").textContent=wc?(wc+" to review"):"nothing yet";
+    const totM=ALL.filter(q=>(S.box[q.uid]||0)>=4).length;$("#progressBadge").textContent=Math.round(100*totM/ALL.length)+"% mastered";
+    $("#studyBadge").textContent=STUDY_DATA.length+" topics";
+    $("#examPaperBadge").textContent=PE.length?(PE.length+" questions"):"not added yet";
+    const k=$("#kofiSlot");if(k){k.innerHTML=KOFI?`<button class="kofi-btn" id="kofiOpen">${ic("coffee")} Support this project</button><div class="muted" style="font-size:.74rem;margin-top:8px">Built by a student, for the cohort — totally optional 💛</div>`:"";
+      if(KOFI)$("#kofiOpen").onclick=openKofi;}
+    paint();
+  }
+
+  function renderProgress(){updateHeader();
+    $("#rings").innerHTML=QUESTION_BANKS.map(b=>{const t=topicMastery(b.topic);
+      const col=t.pct>=80?"var(--gold)":t.pct>=40?"var(--accent)":"var(--accent2)";const nm=b.topic.replace(/:.*/,'').replace(/ &.*/,'');
+      return `<button class="topicbar" data-topic="${esc(b.topic)}"><span class="tb-name">${t.pct>=80?ic("star"):""}${esc(nm)}</span>
+        <span class="tb-track"><span style="width:${t.pct}%;background:${col}"></span></span><span class="tb-pct">${t.pct}%</span></button>`;}).join("");
+    $$("#rings .topicbar").forEach(r=>r.onclick=()=>{pendingTopic=r.dataset.topic;nav("practice");});
+    const totM=ALL.filter(q=>(S.box[q.uid]||0)>=4).length;$("#overallMastery").textContent=Math.round(100*totM/ALL.length)+"% mastered";
+    renderBadges();
+    $("#statAnswered").textContent=S.answered;$("#statAcc").textContent=S.answered?Math.round(100*S.correct/S.answered)+"%":"—";$("#statBest").textContent=S.best;paint();}
+
+  const ACH=[
+    {id:"first",icon:"flag",name:"First steps",desc:"Finish your first quiz",test:s=>s.answered>0},
+    {id:"combo5",icon:"flame",name:"On fire",desc:"5-answer combo",test:s=>s.bestCombo>=5},
+    {id:"combo10",icon:"zap",name:"Unstoppable",desc:"10-answer combo",test:s=>s.bestCombo>=10},
+    {id:"streak3",icon:"calendar",name:"Habit forming",desc:"3-day streak",test:s=>s.best>=3},
+    {id:"streak7",icon:"calendar-check",name:"Week warrior",desc:"7-day streak",test:s=>s.best>=7},
+    {id:"c50",icon:"book",name:"Half-century",desc:"50 correct answers",test:s=>s.correct>=50},
+    {id:"c150",icon:"graduation-cap",name:"Scholar",desc:"150 correct answers",test:s=>s.correct>=150},
+    {id:"perfect",icon:"badge-check",name:"Flawless",desc:"100% on a 10+ question quiz",test:s=>s.perfect},
+    {id:"master1",icon:"star",name:"Topic master",desc:"Master any topic (80%+)",test:s=>QUESTION_BANKS.some(b=>topicMastery(b.topic).pct>=80)},
+    {id:"masterAll",icon:"crown",name:"Grand master",desc:"Master every topic",test:s=>QUESTION_BANKS.every(b=>topicMastery(b.topic).pct>=80)},
+  ];
+  function renderBadges(){$("#badges").innerHTML=ACH.map(a=>`<div class="badge ${S.ach[a.id]?'on':''}">${ic(S.ach[a.id]?a.icon:"lock")}<span class="tt"><b>${a.name}</b> — ${a.desc}</span></div>`).join("");
+    $("#achCount").textContent="("+Object.keys(S.ach).length+"/"+ACH.length+")";paint();}
+  function checkAch(){ACH.forEach(a=>{if(!S.ach[a.id]&&a.test(S)){S.ach[a.id]=today();toast("Achievement: "+a.name,"trophy");}});save();}
+
+  // ---- study ----
+  function renderStudyList(){updateHeader();
+    $("#studyList").innerHTML=STUDY_DATA.map((d,i)=>`<button class="studycard" data-i="${i}">
+      <div class="wicon">${ic("book-marked")}</div>
+      <div style="flex:1"><div class="wt">${esc(d.topic)}</div>
+        <div class="meta2">${d.keyConcepts.length} key concepts · ${d.mustKnow.length} must-knows${d.chapter?" · SLP3 Ch "+esc(d.chapter):""}</div></div>
+      ${ic("chevron-right")}</button>`).join("");
+    $$("#studyList .studycard").forEach(c=>c.onclick=()=>nav("study-"+c.dataset.i));paint();}
+
+  function renderStudyTopic(i){updateHeader();const d=STUDY_DATA[i];if(!d){nav("study");return;}
+    const hasBank=QUESTION_BANKS.some(b=>b.topic===d.topic);
+    $("#studyTopicBody").innerHTML=`
+      <div class="card">
+        <div class="crumb">${ic("graduation-cap")} Study notes</div>
+        <h3 style="font-size:1.25rem;margin-top:6px">${esc(d.topic)}</h3>
+        <p class="muted" style="font-size:.92rem;margin:6px 0 0">${esc(d.summary||"")}</p>
+        ${d.chapter?`<p style="margin:10px 0 0" class="booklink">${ic("book-open")} Read in the textbook: ${chapterLinks(d.chapter)}</p>`:""}
+      </div>
+      <div class="card">
+        <div class="h4">${ic("sparkles")} Quick study — the essentials</div>
+        <div class="qbox"><ul>${d.quickStudy.map(x=>`<li>${ic("chevron-right")}<span>${esc(x)}</span></li>`).join("")}</ul></div>
+      </div>
+      <div class="card">
+        <div class="h4">${ic("key-round")} Key concepts</div>
+        ${d.keyConcepts.map(c=>`<div class="concept"><div class="term">${esc(c.term)}</div><div class="def">${esc(c.def)}</div></div>`).join("")}
+      </div>
+      <div class="card">
+        <div class="h4">${ic("list-checks")} Must know for the exam</div>
+        <ul class="mustlist">${d.mustKnow.map(x=>`<li>${ic("check")}<span>${esc(x)}</span></li>`).join("")}</ul>
+      </div>
+      ${hasBank?`<button class="btn-primary" id="studyPractice" style="width:100%">${"Practice this topic "}${ic("arrow-right")}</button>`:""}`;
+    if(hasBank)$("#studyPractice").onclick=()=>{pendingTopic=d.topic;nav("practice");};
+    paint();}
+
+  // ---- practice exam ----
+  function renderExamPaper(){updateHeader();
+    if(!PE.length){
+      $("#examPaperBody").innerHTML=`<div class="card center">
+        <div class="wicon wi-gold" style="margin:0 auto">${ic("file-text")}</div>
+        <h3 style="justify-content:center;margin-top:10px">Practice exam not added yet</h3>
+        <p class="muted" style="font-size:.9rem">Add the professor's questions to <code>questions/practice-exam.json</code> and run <code>python3 build.py</code>. They'll appear here as a timed mock.</p></div>`;paint();return;}
+    $("#examPaperBody").innerHTML=`<div class="card">
+      <div class="row" style="gap:12px;align-items:center"><div class="wicon wi-gold">${ic("file-text")}</div>
+        <div><h3>${esc(PRACTICE_EXAM.title||"Practice exam")}</h3><p class="muted" style="margin:0;font-size:.85rem">${esc(PRACTICE_EXAM.source||"")} · ${PE.length} questions</p></div></div>
+      <p class="muted" style="font-size:.88rem;margin-top:12px">Runs in exam mode: questions in order, answers revealed at the end with a full breakdown.</p>
+      <div class="row" style="margin-top:12px;gap:18px"><label class="row" style="gap:8px">Time limit (mins):<input type="number" id="peMin" value="${Math.max(10,PE.length)}" min="1" max="240" style="width:80px"></label>
+        <label class="row" style="gap:8px"><input type="checkbox" id="peShuffle" style="accent-color:var(--accent)"> shuffle options</label></div>
+      <button class="btn-primary" id="peStart" style="margin-top:16px;width:100%">Start practice exam ${ic("play")}</button>
+    </div>`;
+    $("#peStart").onclick=()=>{mode="exam";startSession(PE,{minutes:parseInt($("#peMin").value,10)||PE.length,shuffleOptions:$("#peShuffle").checked,keepOrder:true});};
+    paint();}
+
+  // ---- setup ----
+  $("#topicList").innerHTML=QUESTION_BANKS.map(b=>`<label class="topic"><input type="checkbox" class="topicCb" value="${esc(b.topic)}" checked><span style="flex:1">${esc(b.topic)}</span><span class="pill plain">${b.questions.length}</span></label>`).join("");
+  $("#selAll").onclick=()=>$$(".topicCb").forEach(c=>c.checked=true);
+  $("#selNone").onclick=()=>$$(".topicCb").forEach(c=>c.checked=false);
+  function selectedTopics(){return $$(".topicCb").filter(c=>c.checked).map(c=>c.value)}
+
+  let mode="practice", pendingTopic=null;
+  const MODES={practice:{icon:"book-open",title:"Practice",desc:"Instant feedback + explanation after each question. Earn XP per correct answer."},
+    lightning:{icon:"zap",title:"Lightning round",desc:"Fast feedback, double XP — combos are everything."},
+    exam:{icon:"timer",title:"Exam simulation",desc:"Timed, answers hidden until the end. Bonus XP for finishing."}};
+  function renderSetup(m){mode=m;const M=MODES[m];$("#setupIcon").innerHTML=ic(M.icon);$("#setupTitle").textContent=M.title;$("#setupDesc").textContent=M.desc;
+    $("#timeWrap").style.display=m==="exam"?"":"none";
+    $$(".topicCb").forEach(c=>c.checked=pendingTopic?c.value===pendingTopic:true);pendingTopic=null;
+    show("setup");paint();}
+  $$(".widget").forEach(w=>w.onclick=()=>{const act=w.dataset.act;
+    if(act==="practice"||act==="lightning"||act==="exam")nav(act);
+    else if(act==="drill"){const pool=wrongPool();if(!pool.length)return;mode="practice";startSession(shuffle(pool));}
+    else nav(act);});
+  $("#setupStart").onclick=startFromCustom;
+  $("#resetStats").onclick=()=>{if(confirm("Clear ALL progress, XP, streak and achievements on this device?")){S=fresh();save();renderProgress();}};
+
+  function smartPick(pool,n){return pool.map(q=>{const box=S.box[q.uid]||0,seen=S.seen[q.uid]||0;
+    return{q,pr:box*10+(seen===0?-100:0)+seen*0.5+Math.random()*3}}).sort((a,b)=>a.pr-b.pr).slice(0,n).map(x=>x.q);}
+
+  $("#quickStart").onclick=()=>{mode="smart";startSession(smartPick(ALL.slice(),DAILY_GOAL));};
+  function startFromCustom(){const t=selectedTopics();if(!t.length){alert("Pick at least one topic.");return;}
+    let pool=ALL.filter(q=>t.includes(q.topic));let n=parseInt($("#numQ").value,10);
+    if(mode==="smart"){startSession(smartPick(pool,n||DAILY_GOAL));return;}
+    pool=shuffle(pool);if(n>0)pool=pool.slice(0,n);startSession(pool);}
+
+  let sess=null,timerId=null;
+  function startSession(pool,opt){opt=opt||{};const shuffleOpts=("shuffleOptions" in opt)?opt.shuffleOptions:$("#shuffleOpts").checked;
+    const effMode=(mode==="smart")?"practice":mode;
+    sess={qs:pool.map(q=>{let order=(q.options||[]).map((_,i)=>i);if(shuffleOpts&&(q.type||"single")!=="numeric")order=shuffle(order);return{q,order,picked:null,done:false}}),
+      i:0,mode:effMode,lightning:mode==="lightning",combo:0,bestCombo:0,xp:0,answered:0,correct:0,
+      endsAt:mode==="exam"?Date.now()+(opt.minutes||parseInt($("#examMin").value,10)||20)*60000:null};
+    $("#modePill").textContent={practice:"Practice",exam:"Exam",lightning:"Lightning"}[sess.lightning?"lightning":sess.mode];
+    $("#timer").classList.toggle("hide",sess.mode!=="exam");renderQ();nav("quiz");}
+  function tick(){clearTimeout(timerId);const left=sess.endsAt-Date.now();
+    if(left<=0){$("#timer").textContent="0:00";finish();return;}
+    const m=Math.floor(left/60000),s=Math.floor((left%60000)/1000);
+    $("#timer").textContent=m+":"+String(s).padStart(2,"0");$("#timer").style.color=left<60000?"var(--bad)":"";timerId=setTimeout(tick,250);}
+
+  const KEYS="ABCDEFGH";
+  function qType(q){return q.type||"single";}
+  function answered(it){const t=qType(it.q);if(t==="numeric")return it.picked!=null&&String(it.picked).trim()!=="";if(t==="multi")return Array.isArray(it.picked)&&it.picked.length>0;return it.picked!=null;}
+  function arrEq(a,b){if(!Array.isArray(a)||!Array.isArray(b)||a.length!==b.length)return false;const x=a.slice().sort((m,n)=>m-n),y=b.slice().sort((m,n)=>m-n);return x.every((v,i)=>v===y[i]);}
+  function numEq(p,ans,accept){if(p==null)return false;const norm=s=>String(s).trim().toLowerCase().replace(/\s+/g,"");
+    const cand=[ans].concat(accept||[]).map(norm),pn=norm(p);if(cand.indexOf(pn)>=0)return true;
+    const pf=parseFloat(p);return !isNaN(pf)&&cand.some(c=>{const cf=parseFloat(c);return !isNaN(cf)&&Math.abs(pf-cf)<1e-9;});}
+  function isCorrect(it){const q=it.q,t=qType(q);if(t==="numeric")return numEq(it.picked,q.answer,q.accept);if(t==="multi")return arrEq(it.picked,q.answer);return it.picked===q.answer;}
+  function optText(q,i){return esc(q.options[i]);}
+  function fmtPicked(it){const q=it.q,t=qType(q);if(!answered(it))return "<i>skipped</i>";
+    if(t==="numeric")return esc(it.picked);if(t==="multi")return it.picked.slice().sort((a,b)=>a-b).map(i=>optText(q,i)).join(", ");return optText(q,it.picked);}
+  function fmtAnswer(q){const t=qType(q);if(t==="numeric")return esc(q.answer);if(t==="multi")return q.answer.slice().sort((a,b)=>a-b).map(i=>optText(q,i)).join(", ");return optText(q,q.answer);}
+
+  function renderQ(){const it=sess.qs[sess.i],q=it.q,t=qType(q),practice=sess.mode!=="exam";
+    $("#progLabel").textContent="Q "+(sess.i+1)+" / "+sess.qs.length;$("#progBar").style.width=(100*sess.i/sess.qs.length)+"%";
+    $("#qTopic").textContent=q.topic.replace(/:.*/,'');$("#qDiff").innerHTML=q.difficulty?`<span class="pill plain">${esc(q.difficulty)}</span>`:"";
+    $("#qText").textContent=q.question;$("#explain").classList.add("hide");
+    if(t==="numeric"){
+      $("#opts").innerHTML=`<input id="numIn" type="text" autocomplete="off" placeholder="Type your answer…">`+((practice&&!it.done)?`<button id="checkBtn" class="btn-primary" style="margin-top:10px">Check answer</button>`:``);
+      const inp=$("#numIn");if(it.picked!=null)inp.value=it.picked;inp.disabled=!!it.done;
+      if(practice&&!it.done)$("#checkBtn").onclick=e=>{it.picked=$("#numIn").value;checkAnswer(e);};
+    }else{
+      const multi=t==="multi";
+      $("#opts").innerHTML=(multi?`<p class="hint">Select all that apply</p>`:``)
+        +it.order.map((oi,pos)=>{const sel=multi&&Array.isArray(it.picked)&&it.picked.indexOf(oi)>=0;
+          return `<button class="opt${sel?' sel':''}" data-orig="${oi}"><span class="key">${KEYS[pos]}</span>${esc(q.options[oi])}</button>`;}).join("")
+        +((multi&&practice&&!it.done)?`<button id="checkBtn" class="btn-primary" style="margin-top:6px">Check answer</button>`:``);
+      $$("#opts .opt").forEach(b=>b.onclick=e=>{const orig=parseInt(b.dataset.orig,10);if(multi)toggleMulti(orig,b);else pick(orig,e);});
+      if(multi&&practice&&!it.done)$("#checkBtn").onclick=e=>checkAnswer(e);
+    }
+    updateCombo();$("#scoreLive").textContent=sess.mode==="exam"?"Answers revealed at the end":("Score: "+sess.correct+"/"+sess.answered);
+    $("#nextBtn").innerHTML=(sess.i===sess.qs.length-1)?(sess.mode==="exam"?"Finish "+ic("flag"):"See results "+ic("arrow-right")):"Next "+ic("arrow-right");
+    if(it.done&&practice)lockReveal();paint();}
+  function toggleMulti(orig,btn){const it=sess.qs[sess.i];if(it.done)return;if(!Array.isArray(it.picked))it.picked=[];
+    const i=it.picked.indexOf(orig);if(i>=0)it.picked.splice(i,1);else it.picked.push(orig);btn.classList.toggle("sel");}
+  function updateCombo(){const c=$("#comboBox");if(sess.combo>=2){c.classList.remove("hide");c.innerHTML=ic("flame")+" x"+sess.combo;paint();}else c.classList.add("hide");}
+
+  function award(it,ev){const right=isCorrect(it);
+    if(right){sess.correct++;sess.combo++;sess.bestCombo=Math.max(sess.bestCombo,sess.combo);
+      let gain=(sess.lightning?20:10)+Math.min((sess.combo-1)*2,20);sess.xp+=gain;floatXP(gain,ev);}else sess.combo=0;
+    sess.answered++;record(it);lockReveal();updateCombo();
+    if(sess.combo>=2){$("#comboBox").classList.add("bump");setTimeout(()=>$("#comboBox").classList.remove("bump"),300);}
+    $("#scoreLive").textContent="Score: "+sess.correct+"/"+sess.answered;}
+
+  function pick(orig,ev){const it=sess.qs[sess.i];
+    if(sess.mode==="exam"){it.picked=orig;$$("#opts .opt").forEach(b=>{b.style.borderColor=parseInt(b.dataset.orig,10)===orig?"var(--accent)":"";});return;}
+    if(it.done)return;it.picked=orig;it.done=true;award(it,ev);}
+
+  function checkAnswer(ev){const it=sess.qs[sess.i],t=qType(it.q);
+    if(t==="numeric"){if(!String(it.picked||"").trim()&&!confirm("Submit a blank answer?"))return;}
+    else{if(!Array.isArray(it.picked)||!it.picked.length){if(!confirm("Nothing selected — submit blank?"))return;if(!Array.isArray(it.picked))it.picked=[];}}
+    it.done=true;award(it,ev);}
+
+  function lockReveal(){const it=sess.qs[sess.i],q=it.q,t=qType(q),right=isCorrect(it),chs=chaptersFromText(q.source);
+    const cb=$("#checkBtn");if(cb)cb.remove();
+    if(t==="numeric"){const inp=$("#numIn");if(inp)inp.disabled=true;}
+    else{$$("#opts .opt").forEach(b=>{const oi=parseInt(b.dataset.orig,10);b.classList.add("locked");b.classList.remove("sel");b.style.borderColor="";
+      const isAns=t==="multi"?q.answer.indexOf(oi)>=0:oi===q.answer;
+      const chosen=t==="multi"?(Array.isArray(it.picked)&&it.picked.indexOf(oi)>=0):it.picked===oi;
+      if(isAns&&chosen)b.classList.add("correct");else if(isAns)b.classList.add("miss");else if(chosen)b.classList.add("wrong");});}
+    const extra=t==="numeric"?` <b>Correct answer:</b> ${esc(q.answer)}.`:(t==="multi"&&!right?` <b>Correct:</b> ${fmtAnswer(q)}.`:"");
+    $("#explain").classList.remove("hide");
+    $("#explain").innerHTML=`<b>${right?"✓ Correct":"✗ Not quite"}.</b>${extra} ${esc(q.explanation||"")}
+      <div class="muted" style="margin-top:6px;font-size:.8rem">Source: ${esc(q.source||"")}${chs.length?" · "+chapterLinks(chs.join(",")):""}</div>`;paint();}
+
+  function record(it){const id=it.q.uid,right=isCorrect(it);S.seen[id]=(S.seen[id]||0)+1;S.answered++;
+    if(right){S.correct++;S.box[id]=Math.min(5,(S.box[id]||0)+1);if(S.cwrong[id])S.cwrong[id]--;}else{S.box[id]=1;S.cwrong[id]=(S.cwrong[id]||0)+1;}
+    if(S.goalDay!==today()){S.goalDay=today();S.goalCount=0;}S.goalCount++;
+    if(S.lastDay!==today()){if(S.lastDay===yesterday())S.streak++;else S.streak=1;S.lastDay=today();S.best=Math.max(S.best,S.streak);toast(S.streak+"-day streak!","flame");}
+    save();}
+
+  $("#nextBtn").onclick=()=>{const it=sess.qs[sess.i];
+    if(sess.mode==="exam"){if(qType(it.q)==="numeric"){const ip=$("#numIn");if(ip)it.picked=ip.value;}
+      if(!answered(it)&&!confirm("Skip this one?"))return;}
+    else{if(!it.done&&!confirm("Answer or skip this question?"))return;}
+    if(sess.i===sess.qs.length-1){finish();return;}sess.i++;renderQ();};
+  $("#quitBtn").onclick=()=>{if(confirm("Quit? Answered questions are saved.")){clearTimeout(timerId);nav("home");}};
+
+  function finish(){clearTimeout(timerId);
+    if(sess.mode==="exam"){sess.qs.forEach(it=>{if(answered(it)){it.done=true;record(it);if(isCorrect(it)){sess.correct++;sess.xp+=10;}sess.answered++;}});sess.xp+=Math.round(sess.qs.length*1.5);}
+    const total=sess.qs.length,correct=sess.qs.filter(it=>isCorrect(it)).length,pct=Math.round(100*correct/total);
+    S.xp+=sess.xp;S.bestCombo=Math.max(S.bestCombo,sess.bestCombo);if(pct===100&&total>=10)S.perfect=true;
+    const before=Math.floor((S.xp-sess.xp)/XP_PER_LEVEL),after=Math.floor(S.xp/XP_PER_LEVEL);save();checkAch();
+    if(after>before)setTimeout(()=>toast("Level up! You're now "+LEVELS[Math.min(after,LEVELS.length-1)],"arrow-up"),700);
+    show("results");location.replace("#results");
+    const cls=pct>=70?"score-good":pct>=50?"score-mid":"score-bad";
+    $("#finalScore").innerHTML=`<span class="${cls}">${correct} / ${total}</span> <span class="muted" style="font-size:1.2rem">(${pct}%)</span>`;
+    $("#finalMsg").textContent=pct>=80?"Exam-ready on these.":pct>=60?"Solid — re-drill the misses.":"Keep going — read the explanations and retry.";
+    $("#finalBar").style.width=pct+"%";$("#xpEarned").textContent=sess.xp;$("#bestCombo").textContent=sess.bestCombo;
+    if(pct>=70)confetti();
+    const byT={};sess.qs.forEach(it=>{const t=it.q.topic;(byT[t]=byT[t]||{c:0,n:0}).n++;if(it.picked===it.q.answer)byT[t].c++;});
+    $("#topicBreakdown").innerHTML=Object.keys(byT).map(t=>{const d=byT[t],p=Math.round(100*d.c/d.n);const col=p>=70?"var(--ok)":p>=50?"var(--warn)":"var(--bad)";
+      return `<div class="topic-stat"><span>${esc(t)}</span><span style="color:${col};font-weight:700">${d.c}/${d.n} · ${p}%</span></div>`;}).join("");
+    $("#reviewList").innerHTML=sess.qs.map((it,n)=>{const q=it.q,right=isCorrect(it);
+      return `<div style="padding:12px 0;border-bottom:1px solid var(--line)"><div class="meta"><span class="pill plain">${esc(q.topic.replace(/:.*/,''))}</span> Q${n+1}</div>
+        <div style="margin:6px 0;font-weight:600">${esc(q.question)}</div><div style="font-size:.9rem">${right?'✓':'✗'} You: <b style="color:${right?'var(--ok)':'var(--bad)'}">${fmtPicked(it)}</b></div>
+        ${right?'':`<div style="font-size:.9rem">✓ Answer: <b style="color:var(--ok)">${fmtAnswer(q)}</b></div>`}
+        ${q.explanation?`<div class="muted" style="font-size:.86rem;margin-top:5px">${esc(q.explanation)}</div>`:""}</div>`;}).join("");
+    const missed=sess.qs.filter(it=>it.picked!==it.q.answer).map(it=>it.q);
+    $("#retryWrong").classList.toggle("hide",missed.length===0);$("#retryWrong").onclick=()=>{mode="practice";startSession(shuffle(missed));};
+    const L=levelInfo();
+    $("#shareBtn").onclick=()=>{const txt=["NLP Quest — I scored "+correct+"/"+total+" ("+pct+"%)","Level "+L.lvl+" "+L.name+" · "+S.streak+"-day streak · best combo x"+sess.bestCombo,
+      "Topics: "+Object.keys(byT).map(t=>t.replace(/:.*/,'')+" "+Math.round(100*byT[t].c/byT[t].n)+"%").join(" · "),"Beat my score: [paste the quiz link here]"].join("\n");
+      (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{$("#shareBtn").innerHTML=ic("check")+" Copied!";paint();setTimeout(()=>{$("#shareBtn").innerHTML=ic("copy")+" Copy result";paint();},1800);}).catch(()=>prompt("Copy your result:",txt));};
+    paint();}
+  $("#againBtn").onclick=()=>nav("home");
+
+  let toastT;function toast(msg,iconName){const t=$("#toast");t.innerHTML=(iconName?ic(iconName):"")+"<span>"+esc(msg)+"</span>";paint();t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2400);}
+  function floatXP(n,ev){const el=document.createElement("div");el.className="xpfloat";el.textContent="+"+n+" XP";
+    el.style.left=((ev&&ev.clientX)?ev.clientX:innerWidth/2)+"px";el.style.top=((ev&&ev.clientY)?ev.clientY:innerHeight/2)+"px";document.body.appendChild(el);setTimeout(()=>el.remove(),1000);}
+  function confetti(){const c=$("#confetti"),ctx=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+    const cols=["#5562ea","#8b5cf6","#15a34a","#d99826","#dc2626"],P=[];
+    for(let i=0;i<140;i++)P.push({x:Math.random()*c.width,y:-20-Math.random()*c.height*.3,vx:(Math.random()-.5)*6,vy:3+Math.random()*5,s:5+Math.random()*7,col:cols[i%cols.length],rot:Math.random()*6,vr:(Math.random()-.5)*.4});
+    let f=0;(function draw(){ctx.clearRect(0,0,c.width,c.height);f++;P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.12;p.rot+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.col;ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);ctx.restore();});if(f<160)requestAnimationFrame(draw);else ctx.clearRect(0,0,c.width,c.height);})();}
+
+  // ---- Ko-fi in-page donation panel (lazy-loaded; only contacts Ko-fi on open) ----
+  function openKofi(){if(!KOFI)return;const f=$("#kofiFrame");
+    if(!f.getAttribute("src"))f.src="https://ko-fi.com/"+encodeURIComponent(KOFI)+"/?hidefeed=true&widget=true&embed=true&preview=true";
+    $("#kofiExternal").href="https://ko-fi.com/"+encodeURIComponent(KOFI);
+    $("#kofiModal").classList.remove("hide");}
+  function closeKofi(){$("#kofiModal").classList.add("hide");}
+  $("#kofiClose").onclick=closeKofi;
+  $("#kofiModal").onclick=e=>{if(e.target===$("#kofiModal"))closeKofi();};
+
+  document.addEventListener("keydown",e=>{
+    if(e.key==="Escape"&&!$("#kofiModal").classList.contains("hide")){closeKofi();return;}
+    if($("#quiz").classList.contains("hide"))return;
+    if(["1","2","3","4"].includes(e.key)){const b=$$("#opts .opt")[+e.key-1];if(b)b.click();}else if(e.key==="Enter"){e.preventDefault();$("#nextBtn").click();}});
+
+  route();paint();
+})();
+</script>
+<script>/* PWA: register service worker (no-op on file:// or unsupported browsers) */
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}
+</script>
+</body>
+</html>

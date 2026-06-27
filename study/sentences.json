@@ -1,0 +1,43 @@
+{
+  "topic": "Sentences: POS Tagging & Parsing",
+  "chapter": "8",
+  "summary": "Words are classified into open and closed grammatical classes, and POS tagging assigns a tag to each word as a sequence-labelling task; NER finds and types named-entity spans using the BIO scheme, while parsing reveals syntactic structure via dependency or constituency relations.",
+  "quickStudy": [
+    "POS tagging is ~97% accurate in English, versus a most-frequent-class baseline of 92% that has barely changed in 10+ years.",
+    "About 15% of word types are ambiguous, but those tend to be common, so ~60% of word tokens are ambiguous.",
+    "BIO tagging turns NER into a per-token sequence problem and uses 2n+1 tags (1 O, n B, n I) for n entity types.",
+    "The most common NER tags are PER, LOC, ORG, and GPE; entities are often multi-word phrases.",
+    "Dependency grammar links words by binary asymmetric typed head-dependent relations forming a tree; constituency (CFG) groups words into phrases.",
+    "HMMs, CRFs/MEMMs, neural sequence models, and fine-tuned LLMs like BERT all reach about equal (~97%) POS performance."
+  ],
+  "keyConcepts": [
+    {"term": "Part of Speech (POS)", "def": "A grammatical category or word class such as noun, verb, adjective. The idea dates to Yaska, Panini and Aristotle, with 8 classes attributed to Dionysius Thrax."},
+    {"term": "Closed class words", "def": "Function words with relatively fixed membership: short, frequent words with grammatical roles, e.g. determiners (a, an, the) and prepositions (on, under, by)."},
+    {"term": "Open class words", "def": "Content words: nouns, verbs, adjectives, adverbs, plus interjections. Membership grows with new words like iPhone or to fax."},
+    {"term": "POS Tagging", "def": "Assigning a part of speech to each word, mapping a word sequence x1..xn to a tag sequence y1..yn. Needed because words often have more than one POS."},
+    {"term": "Most Frequent Class Baseline", "def": "Tag every word with its most frequent tag (and unknown words as nouns). An important baseline that already reaches about 92% on English POS tagging."},
+    {"term": "Universal Dependencies Tagset", "def": "The Nivre et al. 2016 universal POS tagset used to label words, with tags like PROPN, NUM, ADP, PART, AUX, ADJ."},
+    {"term": "Named Entity", "def": "Anything that can be referred to with a proper name; the term is also extended to non-entities like dates, times, and prices."},
+    {"term": "Named Entity Recognition (NER)", "def": "The task of finding spans of text that constitute proper names and tagging the type of each entity. Unlike POS tagging it requires segmentation."},
+    {"term": "BIO Tagging", "def": "A scheme assigning one tag per token: B begins a span, I is inside a span, O is outside any span, turning NER into a sequence-labelling problem."},
+    {"term": "Dependency Grammar", "def": "Syntactic structure as lexical items linked by binary asymmetric relations (arrows) typed with grammatical relations, connecting a head to a dependent and usually forming a tree."},
+    {"term": "Head", "def": "The governing word of a phrase that a dependent modifies. Dependency grammars have heads natively; CFGs add them via hand-written phrasal head rules."},
+    {"term": "Constituency (Phrase Structure)", "def": "Grouping of words into nested phrases via CFG rules. Head rules can extract a dependency parse from a CFG parse, and the closure of dependencies gives constituency."},
+    {"term": "Skip-Gram", "def": "An embedding method that trains a logistic-regression classifier to predict whether a (word, context) pair is a true neighbour, using positive examples and k frequency-sampled negative examples."},
+    {"term": "Parallelogram Model", "def": "Analogical reasoning over embeddings (e.g. king - man + woman is close to queen), but it works mainly for frequent words, small distances, and certain relations."}
+  ],
+  "mustKnow": [
+    "English POS tagging accuracy is about 97%, roughly equal to human accuracy, and unchanged for 10+ years.",
+    "The most-frequent-class POS baseline is about 92%.",
+    "Roughly 15% of word types are ambiguous (85% unambiguous), but ~60% of word tokens are ambiguous because ambiguous words are common.",
+    "Dionysius Thrax described 8 parts of speech: noun, verb, pronoun, preposition, adverb, conjunction, participle, article.",
+    "Closed class = function words (determiners, prepositions); open class = content words (nouns, verbs, adjectives, adverbs) plus interjections.",
+    "POS information sources: prior word/tag probabilities, neighbouring words, morphology/word-shape (prefixes, suffixes -ly), and capitalization.",
+    "Standard POS/NER algorithms: HMMs, CRFs/MEMMs, neural sequence models (RNNs/Transformers), and fine-tuned LLMs like BERT, all needing labelled data and performing similarly.",
+    "The 4 most common NER tags are PER (Person), LOC (Location), ORG (Organization), and GPE (Geo-Political Entity).",
+    "BIO uses 2n+1 tags for n entity types: 1 O tag, n B tags, and n I tags; variants include IO and BIOES.",
+    "NER is harder than POS tagging because it requires segmentation (entities span multiple words) and has type ambiguity.",
+    "Dependencies are binary, asymmetric, typed head-dependent relations that usually form a tree (connected, acyclic, single-head).",
+    "Word2vec skip-gram uses k frequency-sampled negative examples per positive example; small windows (+/-2) give syntactically similar neighbours, large windows (+/-5) give semantically related ones."
+  ]
+}

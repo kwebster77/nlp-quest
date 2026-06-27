@@ -1,0 +1,292 @@
+{
+  "topic": "Documents: Text Classification & Evaluation",
+  "source": "s4-documents / SLP3 Ch4-5",
+  "questions": [
+    {
+      "id": "doc-1",
+      "question": "In the formal definition of text classification, what are the inputs?",
+      "options": [
+        "A training set of labeled documents and a single class c",
+        "A bag of words and a probability distribution over words",
+        "A document d and a learned classifier γ",
+        "A document d and a fixed set of classes C = {c1, c2, ..., cJ}"
+      ],
+      "answer": 3,
+      "explanation": "The slides define the task as taking a document d and a fixed set of classes C, and outputting a predicted class c ∈ C.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "doc-2",
+      "question": "Which of the following is NOT listed in the slides as an application of text classification?",
+      "options": [
+        "Spam detection",
+        "Authorship identification",
+        "Machine translation between language pairs",
+        "Sentiment analysis"
+      ],
+      "answer": 2,
+      "explanation": "The slides list spam detection, authorship identification, age/gender ID, language ID, sentiment analysis, and assigning subject categories — but not machine translation.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "doc-3",
+      "question": "According to the slides, what is a key drawback of hand-coded rule-based classification?",
+      "options": [
+        "It cannot combine multiple words or features",
+        "Building and maintaining the rules is expensive",
+        "Accuracy is always low even with expert rules",
+        "It requires a very large labeled training set"
+      ],
+      "answer": 1,
+      "explanation": "The slides note that hand-coded rules can be highly accurate if carefully refined by an expert, but building and maintaining them is expensive.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "doc-4",
+      "question": "In supervised machine learning for text classification, what does the output classifier γ represent?",
+      "options": [
+        "A set of hand-coded rules combining words",
+        "The prior probability of each class",
+        "A learned mapping from a document d to a class c",
+        "A bag-of-words frequency table"
+      ],
+      "answer": 2,
+      "explanation": "Supervised ML takes a document, a fixed set of classes, and m hand-labeled documents, and outputs a learned classifier γ: d → c.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "doc-5",
+      "question": "Which classifier is explicitly identified in the slides as solving the disputed authorship of the Federalist Papers?",
+      "options": [
+        "k-Nearest Neighbors",
+        "Logistic regression",
+        "Support vector machines",
+        "Bayesian methods (Mosteller and Wallace, 1963)"
+      ],
+      "answer": 3,
+      "explanation": "The slides state that in 1963 Mosteller and Wallace solved the disputed authorship using Bayesian methods.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "doc-6",
+      "question": "What document representation does the Naive Bayes classifier rely on?",
+      "options": [
+        "Character n-gram embeddings",
+        "A dependency graph of grammatical relations",
+        "Bag of words (word counts, ignoring position)",
+        "A constituency parse tree"
+      ],
+      "answer": 2,
+      "explanation": "Naive Bayes uses a very simple representation: the bag of words, which records word counts and ignores word order/position.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "doc-7",
+      "question": "What does 'MAP' stand for in the Naive Bayes formulation, and what does it select?",
+      "options": [
+        "Mean average precision — the best-scoring class",
+        "Maximum a posteriori — the most likely class",
+        "Marginal a posteriori — the least likely class",
+        "Maximum a priori — the most frequent class"
+      ],
+      "answer": 1,
+      "explanation": "MAP means 'maximum a posteriori', i.e. the most likely class given the document, obtained by applying Bayes rule and dropping the denominator.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "doc-8",
+      "question": "What are the two independence assumptions made by Multinomial Naive Bayes?",
+      "options": [
+        "Bag-of-words (position doesn't matter) and conditional independence of features given the class",
+        "Independence of classes and independence of training documents",
+        "Uniform priors and equal likelihoods across classes",
+        "Word order matters and features are correlated given the class"
+      ],
+      "answer": 0,
+      "explanation": "The slides state the Bag of Words assumption (position doesn't matter) and Conditional Independence (P(xi|cj) are independent given the class c).",
+      "difficulty": "medium"
+    },
+    {
+      "id": "doc-9",
+      "question": "Why does Naive Bayes compute classification using logarithms of probabilities?",
+      "options": [
+        "Logs make the probabilities larger and easier to store",
+        "Multiplying many probabilities causes floating-point underflow; summing logs avoids it",
+        "Taking logs changes the ranking to favor rarer classes",
+        "Logs convert the model from linear to nonlinear"
+      ],
+      "answer": 1,
+      "explanation": "Multiplying many small probabilities risks floating-point underflow; since log(ab)=log(a)+log(b), the slides sum logs instead.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "doc-10",
+      "question": "Why is Naive Bayes described as a 'linear classifier' in the slides?",
+      "options": [
+        "It uses a straight decision boundary fixed by hand-coded rules",
+        "It assumes a linear relationship between word counts and class priors",
+        "In log space it computes the max of a sum of weights — a linear function of the inputs",
+        "It only works on linearly separable data"
+      ],
+      "answer": 2,
+      "explanation": "Working in log space, NB becomes a max of a sum of weights — a linear function of the inputs — making it a linear classifier.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "doc-11",
+      "question": "What problem with maximum likelihood estimation does Laplace (add-1) smoothing address?",
+      "options": [
+        "The cost of maintaining hand-coded rules",
+        "Floating-point underflow when multiplying probabilities",
+        "Zero probabilities for words unseen in a class, which cannot be conditioned away",
+        "Overcounting of stop words in the vocabulary"
+      ],
+      "answer": 2,
+      "explanation": "If a word was never seen in training for a class, MLE gives it probability zero, which zeroes the whole product regardless of other evidence; add-1 smoothing fixes this.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "doc-12",
+      "question": "How does Naive Bayes handle unknown words that appear in test data but not in the training vocabulary?",
+      "options": [
+        "It assigns them the average probability of all known words",
+        "It assigns them to whichever class has the most unknown words",
+        "It ignores them — removes them from the test document entirely",
+        "It builds a dedicated unknown-word probability model"
+      ],
+      "answer": 2,
+      "explanation": "The slides say to ignore unknown words and remove them, because an unknown-word model doesn't help — knowing which class has more unknown words is not generally useful.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "doc-13",
+      "question": "What do the slides recommend about using stop word lists in practice for Naive Bayes?",
+      "options": [
+        "Replace stop words with a single UNK token",
+        "Most NB algorithms use all words and don't use stopword lists, since removing them doesn't usually help",
+        "Always remove the top 10-50 most frequent words to improve accuracy",
+        "Remove stop words from training but keep them in the test set"
+      ],
+      "answer": 1,
+      "explanation": "Although some systems remove stop words, the slides note removing them doesn't usually help, so in practice most NB algorithms use all words.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "doc-14",
+      "question": "What is the core idea of Binary Multinomial Naive Bayes for sentiment analysis?",
+      "options": [
+        "Multiply each word count by 2 within a document",
+        "Remove all words that occur only once",
+        "Clip word counts at 1 (occurrence matters more than frequency)",
+        "Use only two classes regardless of the task"
+      ],
+      "answer": 2,
+      "explanation": "For sentiment, occurrence matters more than frequency, so binary NB clips counts at 1 — the presence of 'fantastic' matters more than how many times it appears.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "doc-15",
+      "question": "In Binary Multinomial Naive Bayes, where is the de-duplication (binarization) of word counts applied?",
+      "options": [
+        "Within each document — so across documents a word's total count can still exceed 1",
+        "Only in the test document, never in training",
+        "Across the entire training corpus, so every count is exactly 0 or 1",
+        "Only to stop words in the vocabulary"
+      ],
+      "answer": 0,
+      "explanation": "The slides emphasize binarization is within-doc: duplicates are removed per document, so summed counts across documents can still be 2 or more.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "doc-16",
+      "question": "What simple baseline does the slide deck give for handling negation in sentiment classification?",
+      "options": [
+        "Double the weight of words after a negation",
+        "Flip the predicted class whenever 'not' appears",
+        "Delete every word that follows a negation word",
+        "Prepend NOT_ to every word between a negation and the following punctuation"
+      ],
+      "answer": 3,
+      "explanation": "The baseline (Das & Chen 2001; Pang et al. 2002) adds NOT_ to every word between a negation and the next punctuation, e.g. 'didn't NOT_like NOT_this NOT_movie'.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "doc-17",
+      "question": "According to the slides, when are pre-built sentiment lexicons (e.g. MPQA, General Inquirer) most useful?",
+      "options": [
+        "When labeled training data is sparse or not representative of the test set",
+        "When there is a very large representative labeled training set",
+        "Only for language identification tasks",
+        "Whenever using all the words always beats using lexicon features"
+      ],
+      "answer": 0,
+      "explanation": "The slides note that using 1-2 lexicon features isn't as good as using all words, but dense lexicon features help when training data is sparse or unrepresentative.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "doc-18",
+      "question": "The slides describe Naive Bayes as 'not so naive.' Which property is listed?",
+      "options": [
+        "It requires large amounts of training data to work at all",
+        "It always achieves higher accuracy than any other classifier",
+        "It models feature dependencies better than decision trees",
+        "It is robust to irrelevant features, which tend to cancel each other out"
+      ],
+      "answer": 3,
+      "explanation": "The summary slide says NB is fast, low-storage, works with little data, and is robust to irrelevant features (they cancel out); it's a good dependable baseline though other classifiers can beat it.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "doc-19",
+      "question": "Why do the slides argue accuracy is a poor metric for the Delicious Pie example (100 pie posts out of 1,000,000)?",
+      "options": [
+        "A classifier that calls everything 'not pie' reaches 99.99% accuracy yet finds no pie posts",
+        "Accuracy ignores the true negatives in the confusion matrix",
+        "Accuracy cannot be computed when classes are balanced",
+        "Accuracy double-counts true positives and false positives"
+      ],
+      "answer": 0,
+      "explanation": "With imbalanced classes, a trivial 'nothing is pie' classifier scores 999,900/1,000,000 = 99.99% accuracy but is useless at finding pie-lovers, so accuracy fails.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "doc-20",
+      "question": "A spam classifier labels 80 emails as spam; 60 of those are truly spam, and there are 100 truly spam emails in total. What are its precision and recall?",
+      "options": [
+        "Precision = 80/100 = 0.80; Recall = 60/80 = 0.75",
+        "Precision = 60/100 = 0.60; Recall = 60/80 = 0.75",
+        "Precision = 0.60; Recall = 0.60",
+        "Precision = 60/80 = 0.75; Recall = 60/100 = 0.60"
+      ],
+      "answer": 3,
+      "explanation": "Precision = correct selected / all selected = 60/80 = 0.75; Recall = correct selected / all correct = 60/100 = 0.60.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "doc-21",
+      "question": "How do the slides define F1 in relation to the general F-measure?",
+      "options": [
+        "F1 is the harmonic mean of precision and recall — a special case with β=1 (α=½)",
+        "F1 is the arithmetic mean of precision and recall",
+        "F1 weights recall twice as heavily as precision",
+        "F1 is the geometric mean of accuracy and recall"
+      ],
+      "answer": 0,
+      "explanation": "The F-measure is the weighted harmonic mean of precision and recall; F1 is the special case with β=1 (α=½), equally weighting precision and recall.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "doc-22",
+      "question": "In the Kiritchenko and Mohammad (2018) study cited for representational harms, what did sentiment systems do with sentences containing African American names?",
+      "options": [
+        "Failed to detect the language of the sentences",
+        "Assigned lower sentiment and more negative emotion than identical sentences with European American names",
+        "Flagged them as toxic content for moderation",
+        "Assigned higher sentiment due to data imbalance"
+      ],
+      "answer": 1,
+      "explanation": "Across 200 systems, sentences identical except for the name were scored lower in sentiment and more negative when using African American names like 'Shaniqua' vs 'Stephanie', perpetuating stereotypes.",
+      "difficulty": "medium"
+    }
+  ]
+}

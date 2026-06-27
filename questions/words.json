@@ -1,0 +1,292 @@
+{
+  "topic": "Words & Lexical Semantics",
+  "source": "s2-words / SLP3 Ch2-3, App B",
+  "questions": [
+    {
+      "id": "words-1",
+      "question": "In NLP, what does the term \"tokenization\" refer to?",
+      "options": [
+        "Assigning part-of-speech tags to each word",
+        "The process of splitting a text into words",
+        "Converting words to their dictionary form",
+        "Measuring the similarity between two words"
+      ],
+      "answer": 1,
+      "explanation": "The slides define tokenization as the process of splitting a text into words, often using word spacing in written text.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "words-2",
+      "question": "According to the slides, modern text-embedding systems typically tokenize text into units that are:",
+      "options": [
+        "Fixed-length byte sequences",
+        "Sub-word tokens that are more like morphemes than written words",
+        "Whole sentences",
+        "Individual characters only"
+      ],
+      "answer": 1,
+      "explanation": "The deck notes that recent embedding systems use sub-word tokens giving a compact vocabulary, units that resemble morphemes more than written words.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "words-3",
+      "question": "A lemma that has multiple senses (e.g. \"mouse\" as a rodent or a pointing device) is described as:",
+      "options": [
+        "Polysemous",
+        "Reversive",
+        "Antonymous",
+        "Synonymous"
+      ],
+      "answer": 0,
+      "explanation": "The slides state that lemmas can be polysemous, meaning they have multiple senses or concepts.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "words-4",
+      "question": "What does the Linguistic Principle of Contrast claim?",
+      "options": [
+        "Word frequency determines word meaning",
+        "Every word has at least one perfect synonym",
+        "A difference in form implies a difference in meaning",
+        "Antonyms must differ in all features of meaning"
+      ],
+      "answer": 2,
+      "explanation": "The Principle of Contrast holds that a difference in form signals a difference in meaning, which is why perfect synonyms essentially do not exist.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "words-5",
+      "question": "The pair \"coffee, cup\" is given as an example of words that are:",
+      "options": [
+        "Synonyms",
+        "Antonyms",
+        "Reversives",
+        "Related but not similar"
+      ],
+      "answer": 3,
+      "explanation": "The slides contrast \"coffee, tea\" (similar) with \"coffee, cup\" (related, not similar) to distinguish relatedness from similarity.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "words-6",
+      "question": "In the SimLex-999 examples, which pair would receive the HIGHEST similarity rating?",
+      "options": [
+        "vanish / disappear",
+        "modest / flexible",
+        "muscle / bone",
+        "hole / agreement"
+      ],
+      "answer": 0,
+      "explanation": "In the SimLex-999 data shown, vanish/disappear scores 9.8, the highest of these, because they are near-synonyms.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "words-7",
+      "question": "According to the slides, antonyms such as dark/light or rise/fall are best characterized as senses that:",
+      "options": [
+        "Share no features of meaning at all",
+        "Are opposites with respect to only one feature of meaning, but otherwise very similar",
+        "Have identical connotations",
+        "Always co-occur in the same documents"
+      ],
+      "answer": 1,
+      "explanation": "Antonyms are defined as senses that are opposites with respect to only one feature of meaning while otherwise being very similar.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "words-8",
+      "question": "In the affective model of connotation (Osgood et al. 1957), which three dimensions are used?",
+      "options": [
+        "Frequency, length, polysemy",
+        "Precision, recall, accuracy",
+        "Valence, arousal, dominance",
+        "Synonymy, antonymy, hyponymy"
+      ],
+      "answer": 2,
+      "explanation": "Connotation is modeled along valence (pleasantness), arousal (intensity of emotion), and dominance (degree of control).",
+      "difficulty": "easy"
+    },
+    {
+      "id": "words-9",
+      "question": "Whose famous claim, \"You shall know a word by the company it keeps,\" is cited as a foundation of distributional/vector semantics?",
+      "options": [
+        "Zellig Harris",
+        "Barbara Partee",
+        "Ludwig Wittgenstein",
+        "J. R. Firth"
+      ],
+      "answer": 3,
+      "explanation": "The quote is attributed to J. R. Firth of the London School of Linguistics; it captures the distributional view of meaning.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "words-10",
+      "question": "Zellig Harris (1954) proposed that if two words A and B have almost identical environments, then they are:",
+      "options": [
+        "Synonyms",
+        "Antonyms",
+        "Homonyms",
+        "Reversives"
+      ],
+      "answer": 0,
+      "explanation": "Harris stated that words with almost identical environments (surrounding words) can be regarded as synonyms.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "words-11",
+      "question": "The \"ongchoi\" example in the slides illustrates how one can infer a word's meaning by:",
+      "options": [
+        "Translating it into German",
+        "Looking it up in WordNet",
+        "Observing the neighboring words it co-occurs with (its distribution)",
+        "Counting its total frequency in a corpus"
+      ],
+      "answer": 2,
+      "explanation": "By noticing ongchoi appears near words like leaves, delicious, and sauteed, the same contexts as spinach and chard, we infer it is a leafy green; this demonstrates distributional meaning.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "words-12",
+      "question": "Why are embeddings claimed to help generalization in tasks like sentiment analysis, compared to using word-identity features?",
+      "options": [
+        "They make every word equally weighted",
+        "They require the exact same word in training and test",
+        "They let similar but unseen words map to nearby vectors, enabling generalization",
+        "They eliminate the need for any training data"
+      ],
+      "answer": 2,
+      "explanation": "With word-identity features an exact match is needed, but with embeddings a similar unseen word has a nearby vector, so the model generalizes to it.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "words-13",
+      "question": "How do the slides contrast tf-idf vectors with word2vec vectors?",
+      "options": [
+        "tf-idf are dense and short; word2vec are sparse and long",
+        "tf-idf are sparse and long; word2vec are dense and short",
+        "Both are dense and short",
+        "Both are sparse and long"
+      ],
+      "answer": 1,
+      "explanation": "tf-idf (or PMI) vectors are long (|V| = 20k-50k) and sparse, while word2vec vectors are short (50-1000) and dense.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "words-14",
+      "question": "What is the key problem with using the raw dot product as a word-similarity metric?",
+      "options": [
+        "It can only be negative",
+        "It ignores the values in shared dimensions",
+        "It favors long vectors, so it overly favors frequent words",
+        "It always equals zero for non-identical words"
+      ],
+      "answer": 2,
+      "explanation": "The dot product is higher for longer vectors, and frequent words (the, of, you) have long vectors, so raw dot product overly favors them.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "words-15",
+      "question": "For a term-term matrix with non-negative raw frequency counts, the cosine similarity ranges over which interval?",
+      "options": [
+        "-1 to +1",
+        "-1 to 0",
+        "0 to infinity",
+        "0 to 1"
+      ],
+      "answer": 3,
+      "explanation": "Although cosine can range from -1 to +1 in general, with non-negative frequency values it ranges from 0 to 1.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "words-16",
+      "question": "In tf-idf, what does the document frequency (df) of a term measure?",
+      "options": [
+        "The total number of documents in the collection",
+        "The total number of times the term occurs across the whole collection",
+        "The number of words in a document",
+        "The number of documents in which the term occurs"
+      ],
+      "answer": 3,
+      "explanation": "df is the number of documents a term occurs in, explicitly distinguished from collection frequency (total count across all documents).",
+      "difficulty": "medium"
+    },
+    {
+      "id": "words-17",
+      "question": "Why does tf-idf down-weight words such as \"the\", \"it\", or \"they\"?",
+      "options": [
+        "They are too short",
+        "They occur in nearly all documents, giving them very low idf",
+        "They have high arousal scores",
+        "They never co-occur with content words"
+      ],
+      "answer": 1,
+      "explanation": "Words appearing in almost every document have very low inverse document frequency (idf), which suppresses their tf-idf weight despite high frequency.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "words-18",
+      "question": "Which word2vec variant do the slides focus on?",
+      "options": [
+        "GloVe with co-occurrence counts",
+        "Skip-gram with negative sampling (SGNS)",
+        "Latent Semantic Analysis (LSA)",
+        "Continuous bag-of-words with hierarchical softmax"
+      ],
+      "answer": 1,
+      "explanation": "The deck explicitly states it will cover skip-gram with negative sampling (SGNS).",
+      "difficulty": "easy"
+    },
+    {
+      "id": "words-19",
+      "question": "In word2vec/SGNS training, what serves as the \"gold\" correct answers, removing the need for human labels?",
+      "options": [
+        "Randomly assigned class labels",
+        "A pre-built thesaurus such as WordNet",
+        "Manually annotated sense tags",
+        "Words that actually occur near the target word in the corpus (self-supervision)"
+      ],
+      "answer": 3,
+      "explanation": "Word2vec uses self-supervision: a word that occurs near the target in the corpus acts as the positive gold answer, so no human labeling is required.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "words-20",
+      "question": "How are negative examples obtained when training the skip-gram classifier?",
+      "options": [
+        "By randomly sampling other words from the lexicon (sampling by frequency)",
+        "By taking the words immediately before the target only",
+        "By using the document titles",
+        "By using antonyms from a dictionary"
+      ],
+      "answer": 0,
+      "explanation": "Negative examples are produced by randomly sampling non-neighbor words from the lexicon (k negatives per positive, sampled by frequency).",
+      "difficulty": "medium"
+    },
+    {
+      "id": "words-21",
+      "question": "SGNS learns two sets of embeddings (target matrix W and context matrix C). What is a common way to produce the final representation of word i?",
+      "options": [
+        "Add the two vectors together, w_i + c_i",
+        "Discard C and keep only W's first dimension",
+        "Multiply them element-wise and normalize",
+        "Take whichever vector is longer"
+      ],
+      "answer": 0,
+      "explanation": "The slides note it is common to simply add the target and context embeddings, representing word i as w_i + c_i.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "words-22",
+      "question": "According to the slides on embedding properties, how does context window size affect the nearest neighbors found?",
+      "options": [
+        "Window size has no effect on neighbors",
+        "Small windows give related words in the same semantic field; large windows give syntactically similar words",
+        "Small windows give syntactically/taxonomically similar words; large windows give topically related words in the same semantic field",
+        "Larger windows always produce antonyms"
+      ],
+      "answer": 2,
+      "explanation": "Small windows (+/-2) yield syntactically similar, same-taxonomy neighbors, while large windows (+/-5) yield topically related words in the same semantic field.",
+      "difficulty": "hard"
+    }
+  ]
+}

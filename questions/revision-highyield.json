@@ -1,0 +1,266 @@
+{
+  "topic": "High-Yield Revision",
+  "source": "Revision1 / Revision3",
+  "questions": [
+    {
+      "id": "rev-1",
+      "question": "According to the revision slides, what are the three architectures used for large language models?",
+      "options": [
+        "Decoders, encoders, and encoder-decoders",
+        "N-gram, hidden Markov, and neural networks",
+        "Recurrent, convolutional, and feedforward networks",
+        "Tokenizers, embedders, and classifiers"
+      ],
+      "answer": 0,
+      "explanation": "The slides list three architectures: decoders (e.g. GPT, Claude, Llama), encoders (the BERT family), and encoder-decoders (e.g. Flan-T5, Whisper).",
+      "difficulty": "easy"
+    },
+    {
+      "id": "rev-2",
+      "question": "Decoder-only LLMs are described in the slides using which set of equivalent terms?",
+      "options": [
+        "Static, contextual, and recursive models",
+        "Encoder, retrieval, and alignment models",
+        "Masked, bidirectional, and supervised models",
+        "Causal, autoregressive, and left-to-right models"
+      ],
+      "answer": 3,
+      "explanation": "The slides state decoder-only models are also called causal LLMs, autoregressive LLMs, and left-to-right LLMs because they predict words left to right.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "rev-3",
+      "question": "How are encoder (masked language model / BERT-family) models trained according to the slides?",
+      "options": [
+        "By predicting words from the surrounding words on both sides",
+        "By maximizing a human-preference reward signal",
+        "By mapping one sequence to another sequence",
+        "By generating tokens one at a time from left to right"
+      ],
+      "answer": 0,
+      "explanation": "Encoders are Masked Language Models trained by predicting words from surrounding words on both sides, and are usually finetuned for classification tasks.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "rev-4",
+      "question": "The slides emphasize a 'big idea' that unifies many NLP tasks. What is it?",
+      "options": [
+        "Most tasks can be solved by hand-written grammar rules",
+        "All tasks reduce to machine translation",
+        "Every task requires a separately trained supervised model",
+        "Many tasks can be turned into tasks of predicting words"
+      ],
+      "answer": 3,
+      "explanation": "A central theme is that many practical NLP tasks (sentiment, QA, etc.) can be cast as conditional generation, i.e. predicting the next word.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "rev-5",
+      "question": "In the slides, what distinguishes in-context learning (e.g. prompting with demonstrations) from pretraining?",
+      "options": [
+        "It changes only the context and activations; no parameters change",
+        "It replaces the softmax with a reward model",
+        "It requires labeled supervised data for every task",
+        "It updates the model weights via gradient descent"
+      ],
+      "answer": 0,
+      "explanation": "Pretraining sets weights via gradient descent, whereas prompting/in-context learning only changes the context and activations and does not update parameters.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "rev-6",
+      "question": "How is a token's probability obtained from the model's internal scores, according to the slides?",
+      "options": [
+        "The logits are passed through a softmax function",
+        "The embeddings are averaged across the vocabulary",
+        "The raw counts are divided by the corpus size",
+        "The logits are normalized by perplexity"
+      ],
+      "answer": 0,
+      "explanation": "The networks produce real-valued scores (logits) for each vocabulary token, and a softmax converts the score vector into a probability distribution.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "rev-7",
+      "question": "Why do the slides say we generally do NOT use greedy decoding?",
+      "options": [
+        "It is too slow to compute in practice",
+        "It cannot condition on previous tokens",
+        "Its output is deterministic, generic, and repetitive",
+        "It requires human feedback at each step"
+      ],
+      "answer": 2,
+      "explanation": "Greedy decoding always picks the most probable word, making the text extremely predictable, deterministic, generic and repetitive; sampling gives more diverse text.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "rev-8",
+      "question": "The slides note that pure random (multinomial) sampling 'doesn't work very well.' Why?",
+      "options": [
+        "It always picks the single most likely token",
+        "Individually rare low-probability tokens in the tail collectively get picked often, producing weird text",
+        "It cannot be conditioned on the prompt",
+        "It ignores the model's probability distribution entirely"
+      ],
+      "answer": 1,
+      "explanation": "Although each tail token is low-probability, the many odd low-probability words add up to a large portion of the distribution, so they get picked enough to generate weird sentences.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "rev-9",
+      "question": "In temperature sampling, how is the temperature parameter τ applied?",
+      "options": [
+        "It multiplies the cross-entropy loss",
+        "The logit is divided by τ before the softmax",
+        "It is added to the softmax output probabilities",
+        "It scales the embedding vectors after attention"
+      ],
+      "answer": 1,
+      "explanation": "Temperature sampling divides the logit by the temperature parameter τ before passing it through the softmax, reshaping the distribution.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "rev-10",
+      "question": "According to the slides, low-temperature sampling (τ ≤ 1) has what effect?",
+      "options": [
+        "It makes the output more diverse and creative",
+        "It increases the probability of rare words and flattens the distribution",
+        "It increases the probability of the most probable words and decreases that of rare words",
+        "It has no effect because τ ≤ 1 is undefined"
+      ],
+      "answer": 2,
+      "explanation": "Low-temperature sampling smoothly increases the probability of the most probable words and decreases the probability of rare words (favoring quality over diversity).",
+      "difficulty": "medium"
+    },
+    {
+      "id": "rev-11",
+      "question": "Why is the next-word prediction training of LLMs called 'self-supervised'?",
+      "options": [
+        "Because annotators label every training example",
+        "Because the next word in the text serves as the label",
+        "Because the model supervises another model",
+        "Because a reward model supervises the outputs"
+      ],
+      "answer": 1,
+      "explanation": "Training just uses the naturally-occurring next word as the label, with no human annotation, which is why it is called self-supervised.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "rev-12",
+      "question": "What does 'teacher forcing' mean as described in the slides?",
+      "options": [
+        "Forcing the model to memorize the entire training corpus",
+        "Using a human teacher to rank outputs during training",
+        "Forcing the temperature to zero during generation",
+        "At each position the model sees the correct prior tokens, and the correct next word is fed in regardless of what the model predicted"
+      ],
+      "answer": 3,
+      "explanation": "With teacher forcing, the model computes loss on the next token but then ignores its own prediction and adds the correct next word to the context before moving on.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "rev-13",
+      "question": "What does the slides' treatment of perplexity say about model quality?",
+      "options": [
+        "Perplexity can be compared freely across different tokenizers",
+        "Lower perplexity indicates a better model",
+        "Perplexity is independent of the probability assigned to the data",
+        "Higher perplexity indicates a better model"
+      ],
+      "answer": 1,
+      "explanation": "The higher the probability of the word sequence, the lower the perplexity, so a lower perplexity means a better model; it is also sensitive to tokenization.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "rev-14",
+      "question": "What is the key problem with static embeddings such as word2vec, per the slides?",
+      "options": [
+        "They require too much memory to store",
+        "A word's embedding does not change to reflect its meaning in context",
+        "They only work for encoder-decoder models",
+        "They cannot be trained on web text"
+      ],
+      "answer": 1,
+      "explanation": "Static embeddings give a word the same vector regardless of context, so they cannot capture how meaning changes; contextual embeddings (via attention) solve this.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "rev-15",
+      "question": "In an attention head, what three roles does each input vector play?",
+      "options": [
+        "Query, key, and value",
+        "Logit, softmax, and embedding",
+        "Prompt, demonstration, and completion",
+        "Encoder, decoder, and adapter"
+      ],
+      "answer": 0,
+      "explanation": "An attention head represents each vector in three roles: query (current element), key (a preceding input compared to it), and value (weighted and summed).",
+      "difficulty": "medium"
+    },
+    {
+      "id": "rev-16",
+      "question": "How do the slides distinguish a 'base model' from an instruction-tuned/aligned model?",
+      "options": [
+        "A base model never uses a transformer architecture",
+        "A base model can only do machine translation",
+        "A base model is simply the most likely continuation of input tokens with no guaranteed useful behavior",
+        "A base model has already been trained with human feedback"
+      ],
+      "answer": 2,
+      "explanation": "A pre-trained base model with no further tuning just continues input tokens in the most likely way; further tuning (alignment, instruction tuning) is needed for useful conversational behavior.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "rev-17",
+      "question": "According to the slides, what is Retrieval Augmented Generation (RAG)?",
+      "options": [
+        "Allowing the model to retrieve text or embeddings at query-time to include local or continually updated data",
+        "A method to compress the model's weights for deployment",
+        "A way of sampling tokens using temperature",
+        "A reinforcement learning algorithm for alignment"
+      ],
+      "answer": 0,
+      "explanation": "RAG lets the model retrieve text or embeddings at query-time to include local context or continually updated data when answering.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "rev-18",
+      "question": "The slides note that few-shot learning and chain-of-thought share an important property. What is it?",
+      "options": [
+        "They both require a reward model",
+        "They both only work with encoder models",
+        "They both update model weights during inference",
+        "They both happen in the prompt at inference time with no weight updates"
+      ],
+      "answer": 3,
+      "explanation": "Few-shot learning and chain-of-thought both occur in the prompt at inference time and involve no model weight updates (in-context learning).",
+      "difficulty": "easy"
+    },
+    {
+      "id": "rev-19",
+      "question": "The Revision deck stresses that linguistics is 'descriptive not prescriptive.' What does this imply?",
+      "options": [
+        "Linguists prescribe the correct rules speakers must follow",
+        "Only written language counts as real language",
+        "Considered as a natural object of study, there is no such thing as correct or incorrect language",
+        "One language can be objectively more complex than another"
+      ],
+      "answer": 2,
+      "explanation": "Treating language as a natural phenomenon means there is no correct or incorrect language; linguistics describes how language is actually used rather than prescribing rules.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "rev-20",
+      "question": "In Hockett's design features, 'arbitrariness' (associated with Ferdinand de Saussure) refers to what?",
+      "options": [
+        "The fact that an infinite number of signals can be built from finite elements",
+        "There is no inherent connection between a signal and its meaning",
+        "The ability to talk about things not present in space or time",
+        "All participants can both send and receive messages"
+      ],
+      "answer": 1,
+      "explanation": "Arbitrariness ('arbitrariness of the sign', de Saussure) means there is no inherent connection between a signal and its meaning; displacement, productivity, and interchangeability are separate features.",
+      "difficulty": "medium"
+    }
+  ]
+}

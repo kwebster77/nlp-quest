@@ -1,0 +1,43 @@
+{
+  "topic": "Transformers & Large Language Models",
+  "chapter": "9,10",
+  "summary": "Transformers are attention-based network architectures that build contextual embeddings by selectively integrating information from surrounding tokens; LLMs stack transformer blocks to assign probabilities over next words and generate text autoregressively.",
+  "quickStudy": [
+    "Attention computes a contextual embedding as a weighted sum of value vectors, weighted by query-key similarity (dot product).",
+    "Each token vector x_i plays three roles via learned projections: query (W_Q), key (W_K), value (W_V).",
+    "Decoder (causal/autoregressive) LLMs predict tokens left-to-right; future positions are masked out so the model can't 'see' the answer.",
+    "A transformer block = attention + feedforward + layer norm + residual stream; blocks are stacked, all vectors keeping dimension d.",
+    "Input embedding = token embedding + positional embedding; the language-model head (unembedding + softmax) turns h into probabilities over the vocabulary.",
+    "Decoding choices: greedy (deterministic, repetitive), random sampling (diverse but odd tail words), and temperature sampling to trade off quality vs diversity; perplexity (lower = better) evaluates LMs."
+  ],
+  "keyConcepts": [
+    {"term": "Attention", "def": "A mechanism for computing a token's embedding by selectively attending to and integrating information from surrounding tokens at the previous layer; formally a weighted sum of vectors."},
+    {"term": "Contextual embedding", "def": "A representation of a word's meaning that differs by context, unlike static word2vec embeddings; produced by attention."},
+    {"term": "Query, Key, Value", "def": "Three roles each input vector x_i plays: query is the current element being compared, key is a prior element compared against it, value is the prior element's content that gets weighted and summed."},
+    {"term": "Attention head equations", "def": "Similarity of current element x_i with prior x_j is the dot product of q_i and k_j; instead of summing x_j we sum the corresponding v_j, weighted by the (softmax) scores."},
+    {"term": "Multi-head attention", "def": "Using several parallel attention heads so the model can attend to different kinds of relationships between tokens at once."},
+    {"term": "Residual stream", "def": "Each token's vector is passed up through the block and modified; only attention moves information between tokens' streams, while other parts act on a single token's stream."},
+    {"term": "Layer norm", "def": "A variation of the statistical z-score applied to a single hidden vector; in a transformer block the vector x_i is normalized twice."},
+    {"term": "Transformer block", "def": "A unit combining multi-head attention, a feedforward (nonlinear) layer, layer norm, and residual connections; a transformer stacks these blocks, all vectors of dimension d."},
+    {"term": "Positional embedding", "def": "A learned embedding for each absolute position (e.g. position 3, position 17) up to a maximum length, added to the token embedding so order is represented."},
+    {"term": "Language modeling head", "def": "The unembedding (linear) layer projects the final hidden vector h to a 1x|V| logit vector, which softmax turns into a probability distribution over the vocabulary."},
+    {"term": "Decoder / autoregressive LLM", "def": "A generative, left-to-right (causal) model that takes a sequence of tokens and generates one token at a time; the type most people mean by 'LLM' (GPT, Claude, Llama)."},
+    {"term": "In-context learning", "def": "Learning that improves model performance by changing the prompt/context and activations only; no parameters are updated, unlike pretraining via gradient descent."},
+    {"term": "Temperature sampling", "def": "Dividing logits by a temperature tau before softmax to reshape the distribution; lower tau makes generation more greedy, higher tau (near 1) leaves it nearly unchanged."},
+    {"term": "Perplexity", "def": "The inverse probability of the test set normalized by the number of words; lower perplexity means a better model, and minimizing it equals maximizing probability."}
+  ],
+  "mustKnow": [
+    "Attention is formally a weighted sum of value vectors; the weights come from query-key similarity passed through softmax.",
+    "Q/K/V roles: query = current element being compared; key = prior element compared against; value = prior element's content that is weighted and summed.",
+    "Similarity score = dot product of q_i and k_j; we project x_i with separate matrices W_Q, W_K, W_V.",
+    "QK^T gives a score for every query against every key; the matrix output (after scaling, softmax, and multiply by V) has shape N x d.",
+    "Causal masking: add minus-infinity to the upper-triangle cells of QK^T so softmax turns them to 0, preventing a token from attending to future tokens.",
+    "Attention is quadratic in sequence length.",
+    "Input x = token embedding + positional embedding; positional embeddings are learned (absolute position), one per integer up to a max length.",
+    "The token embedding matrix E has shape [|V| x d]; tokenization uses BPE to map a string to vocab indices that select rows of E.",
+    "The LM head's unembedding layer maps the final hidden vector to a 1x|V| logit vector, then softmax gives probabilities over the vocabulary.",
+    "Greedy decoding is deterministic and yields generic/repetitive text; pure random sampling can pick weird low-probability tail words.",
+    "Temperature: dividing logits by tau (0 <= tau <= 1) before softmax; as tau approaches 0 the most likely word's probability approaches 1 (greedier), tau near 1 barely changes the distribution.",
+    "Perplexity is the length-normalized inverse probability of the test set (range [1, infinity]); lower perplexity = better model, and it is only comparable across LMs using the same tokenizer."
+  ]
+}

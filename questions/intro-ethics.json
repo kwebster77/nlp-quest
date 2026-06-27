@@ -1,0 +1,240 @@
+{
+  "topic": "Intro to NLP, Ethics & Optional Topics",
+  "source": "s1b-AI-NLP / AI-minds / optional-topics / SLP3 Ch1",
+  "questions": [
+    {
+      "id": "intro-1",
+      "question": "According to the lecture, how is Natural Language Processing defined?",
+      "options": [
+        "The branch of linguistics that studies the sounds of human language",
+        "A method for translating programming languages into machine code",
+        "The prescriptive study of grammatically correct sentences",
+        "A practice in computing and artificial intelligence concerned with processing natural language with computers"
+      ],
+      "answer": 3,
+      "explanation": "The slides define NLP as a practice in computing and AI concerned with processing natural language with computers, distinguishing it from linguistics, which is the study of natural language.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "intro-2",
+      "question": "The lecture stresses that linguistics is descriptive, not prescriptive. What follows from treating language as a natural object of study?",
+      "options": [
+        "Standard written forms are more pure than spoken dialects",
+        "Linguists should correct grammatical errors in everyday speech",
+        "Some languages are inherently more complex than others",
+        "There is no such thing as correct or incorrect language"
+      ],
+      "answer": 3,
+      "explanation": "The slides state that when language is considered a natural object of study there is no correct or incorrect language; linguistics describes rather than prescribes.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "intro-3",
+      "question": "In linguistics, how are speech, writing, and sign language characterised?",
+      "options": [
+        "With speech regarded as a corrupted form of the written standard",
+        "As three unrelated communication systems",
+        "As different realisations of human language, none more perfect or pure than another",
+        "With writing treated as the most complete form of language"
+      ],
+      "answer": 2,
+      "explanation": "The 'Modes of language' slides say speech, writing, and sign language are all realisations of our underlying faculty of language, with no form more perfect or pure than another.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "intro-4",
+      "question": "Which design feature of language, attributed to Ferdinand de Saussure, holds that there is no inherent connection between a signal and its meaning?",
+      "options": [
+        "Discreteness",
+        "Displacement",
+        "Semanticity",
+        "Arbitrariness"
+      ],
+      "answer": 3,
+      "explanation": "The slides credit Saussure's 'arbitrariness of the sign' as the feature stating there is no inherent connection between signal and meaning.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "intro-5",
+      "question": "The lecture notes that 'discreteness' (language being made up of phonemes, morphemes, words) is especially important for which reason?",
+      "options": [
+        "It makes all languages equally easy to learn",
+        "It allows animals to share human language",
+        "It is an important property when considering language as a computational object",
+        "It explains why orthography maps perfectly onto sounds"
+      ],
+      "answer": 2,
+      "explanation": "The slide explicitly notes discreteness is an important property when considering language as a computational object.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "intro-6",
+      "question": "Which design feature lets humans talk about things not present in space or time?",
+      "options": [
+        "Productivity",
+        "Displacement",
+        "Cultural transmission",
+        "Interchangeability"
+      ],
+      "answer": 1,
+      "explanation": "Displacement is defined in the slides as the ability to talk about things not present in space or time.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "intro-7",
+      "question": "The slides illustrate recursion with sentences like 'The cat that the dog chased caught a mouse.' What does productivity refer to?",
+      "options": [
+        "All participants can both send and receive messages",
+        "An infinite number of signals can be produced by combining a finite number of discrete elements",
+        "Each word maps to exactly one fixed meaning",
+        "Signals are passed culturally from one generation to the next"
+      ],
+      "answer": 1,
+      "explanation": "Productivity is defined as the ability to produce an infinite number of signals by combining a finite number of discrete elements.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "intro-8",
+      "question": "In the lecture's subfields table, what does morphology study?",
+      "options": [
+        "The sounds of human language",
+        "The formation and internal structure of words",
+        "The meaning of sentences",
+        "The formation and internal structure of sentences"
+      ],
+      "answer": 1,
+      "explanation": "Table 1.1 defines morphology as the study of the formation and internal structure of words; syntax covers sentences and phonetics covers sounds.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "intro-9",
+      "question": "How does the lecture distinguish phonetics from phonology?",
+      "options": [
+        "Phonetics studies sound systems of a language; phonology studies the physical production of sounds",
+        "They are two names for the same subfield",
+        "Phonetics studies word meaning; phonology studies sentence structure",
+        "Phonetics studies the physical sounds of speech and how they are produced; phonology studies the organisation of speech sounds in a particular language"
+      ],
+      "answer": 3,
+      "explanation": "The slides state phonetics studies the physical production/classification of speech sounds, while phonology studies their organisation and the abstract rules within a particular language.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "intro-10",
+      "question": "The word 'ghoti' is used in the lecture to illustrate what point?",
+      "options": [
+        "Topic models discover themes in documents",
+        "Conventional orthography does not map well onto sounds (irregularities in English spelling)",
+        "Animal communication can count as language",
+        "Synthetic languages rely on bound morphemes"
+      ],
+      "answer": 1,
+      "explanation": "'ghoti' is a creative respelling of 'fish' used to show that English orthography maps poorly onto pronunciation.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "intro-11",
+      "question": "In the word 'unhappily', how many morphemes are there, and how is 'un' classified?",
+      "options": [
+        "One morpheme, with 'un' a derivational suffix",
+        "Two morphemes, with 'un' a free morpheme",
+        "Three morphemes, with 'un' a bound morpheme",
+        "Three morphemes, with 'un' a free morpheme"
+      ],
+      "answer": 2,
+      "explanation": "The slides state 'unhappily' has three morphemes; 'happy' is a free morpheme and 'un' is a bound morpheme.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "intro-12",
+      "question": "How does the lecture contrast analytic and synthetic languages?",
+      "options": [
+        "Both rely entirely on word order with no morphological marking",
+        "Analytic languages use sequences of free morphemes so word order matters; synthetic languages use bound morphemes so word order can be more flexible",
+        "Analytic languages use bound morphemes; synthetic languages rely strictly on word order",
+        "Synthetic languages are inherently more primitive than analytic ones"
+      ],
+      "answer": 1,
+      "explanation": "The slides say analytic languages use free morphemes (word order important) while synthetic languages use bound morphemes (word order more flexible); agglutinating languages are highly synthetic.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "intro-13",
+      "question": "What is the stated goal of both stemming and lemmatization in NLP?",
+      "options": [
+        "To cluster documents into a fixed number of topics",
+        "To translate text from one natural language to another",
+        "To assign a probability to every sentence in a corpus",
+        "To reduce inflectional and sometimes derivationally related forms of a word to a common base form"
+      ],
+      "answer": 3,
+      "explanation": "The Morphology in NLP slide says stemming and lemmatization both aim to reduce inflectional (and sometimes derivational) forms to a common base form, e.g. am/are/is to be.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "intro-14",
+      "question": "Which of the following is NOT one of the constituency tests listed in the lecture?",
+      "options": [
+        "Stand alone (e.g. as a response to a question)",
+        "Move it together",
+        "Measure its frequency in a corpus",
+        "Replace it with a pronoun"
+      ],
+      "answer": 2,
+      "explanation": "The slides list standing alone, pronoun replacement, and moving together as constituency tests; corpus frequency is not among them.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "intro-15",
+      "question": "The lecture contrasts two views on statistics in language. Which position is attributed to Noam Chomsky?",
+      "options": [
+        "Statistical models fully solve the problem of characterizing grammatical utterances",
+        "General methods that leverage computation are ultimately the most effective by a large margin",
+        "Grammar is autonomous and independent of meaning, and probabilistic models give no particular insight into basic problems of syntactic structure",
+        "Every time a linguist is fired, speech recognizer performance goes up"
+      ],
+      "answer": 2,
+      "explanation": "From Syntactic Structures, Chomsky argued grammar is autonomous and independent of meaning and that probabilistic models give no particular insight into syntactic structure; he also called 'probability of a sentence' a useless notion.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "intro-16",
+      "question": "What is the central claim of Richard Sutton's 'bitter lesson' as quoted in the lecture?",
+      "options": [
+        "General methods that leverage computation are ultimately the most effective, and building in how we think we think does not work in the long run",
+        "Probability of a sentence is an entirely useless notion",
+        "Grammar is autonomous and independent of meaning",
+        "Hand-crafted linguistic rules always outperform statistical models"
+      ],
+      "answer": 0,
+      "explanation": "Sutton's bitter lesson states that general computation-leveraging methods win by a large margin and that building in how we think we think does not work in the long run.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "intro-17",
+      "question": "In the topic-modeling material, what distinguishes unsupervised topic modeling from supervised classification?",
+      "options": [
+        "Topic modeling requires a gold-standard label for every document",
+        "Topic modeling has no predefined classes or labels and treats documents as composed of unknown topics, while supervised classification uses correct (gold) labels",
+        "Supervised classification needs no training data",
+        "Topic modeling can only be applied to a single document at a time"
+      ],
+      "answer": 1,
+      "explanation": "The slides describe supervised classification as using correct/gold labels, whereas unsupervised topic modeling has no labels and models documents as mixtures of unknown topics (with the number of topics specified in advance).",
+      "difficulty": "medium"
+    },
+    {
+      "id": "intro-18",
+      "question": "How do the slides describe Latent Dirichlet Allocation (LDA) and its generative process?",
+      "options": [
+        "It is the only possible method for discovering structure in document-feature matrices",
+        "It is a supervised method requiring gold topic labels for each document",
+        "It is identical to Linear Discriminant Analysis, which shares the LDA acronym",
+        "It is one implementation of topic modeling in which a topic is a distribution over a fixed vocabulary and words are generated by first choosing a topic, then a word from that topic's distribution"
+      ],
+      "answer": 3,
+      "explanation": "The slides present LDA as one implementation of topic modeling (alongside e.g. non-negative matrix factorization), where a topic is a distribution over a fixed vocabulary and words are drawn by choosing a topic then a word; they warn the LDA acronym also clashes with Linear Discriminant Analysis.",
+      "difficulty": "hard"
+    }
+  ]
+}

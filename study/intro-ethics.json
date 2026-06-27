@@ -1,0 +1,47 @@
+{
+  "topic": "Intro to NLP, Ethics & Optional Topics",
+  "chapter": "1",
+  "summary": "An overview of what NLP is, the history of the field (the Chomsky vs statistical-learning debate, Sutton's 'bitter lesson', the rise of LLMs), and foundational linguistics: the nature of language, its design features, and the structural subfields (phonetics, phonology, morphology, syntax, semantics, pragmatics). Optional weeks add unsupervised thematic analysis via topic modelling.",
+  "quickStudy": [
+    "NLP = processing natural language with computers (a practice in computing/AI); Linguistics = the study of natural language.",
+    "Linguistics is descriptive, not prescriptive: no language is 'correct/incorrect' or more primitive/complex than another.",
+    "Structural subfields: Phonetics, Phonology, Morphology, Syntax, Semantics, Pragmatics (Table 1.1).",
+    "Hockett's design features include semanticity, arbitrariness (de Saussure), discreteness, displacement, productivity, recursion.",
+    "Field history pivots on Chomsky (grammar autonomous, probability 'useless') vs statistical/data-driven NLP (Jelinek, Norvig); Sutton's 'bitter lesson' favours general compute-leveraging methods.",
+    "Optional topics: topic modelling (LDA) is unsupervised discovery of themes; a topic is a probability distribution over the vocabulary."
+  ],
+  "keyConcepts": [
+    {"term": "Natural Language Processing (NLP)", "def": "A practice in computing and artificial intelligence concerned with processing natural language with computers."},
+    {"term": "Linguistics", "def": "The study of human language as a natural phenomenon; it is descriptive (records how language is used) rather than prescriptive (dictating correct usage)."},
+    {"term": "Design features (Hockett)", "def": "Properties of communication systems and language: mode of communication, semanticity, pragmatic function, interchangeability, cultural transmission, broadcast/directional reception, arbitrariness, discreteness, displacement, productivity, recursion."},
+    {"term": "Arbitrariness of the sign", "def": "There is no inherent connection between a signal and its meaning (Ferdinand de Saussure)."},
+    {"term": "Discreteness", "def": "Language is made up of discrete units (phonemes, morphemes, words); an important property when treating language as a computational object."},
+    {"term": "Productivity & Recursion", "def": "Productivity: an infinite number of signals can be made by combining a finite set of discrete elements; recursion lets structures embed within structures (e.g. 'The cat that the dog chased caught a mouse')."},
+    {"term": "Phonetics", "def": "The branch of linguistics focused on the production and classification of the world's speech sounds (e.g. place of articulation, manner of articulation, voicing)."},
+    {"term": "Phonology", "def": "The study of the organisation of speech sounds in a particular language, including abstract rules governing how sounds combine to form words; allophones are different realisations of the same phoneme."},
+    {"term": "Morphology", "def": "The mental system of rules for forming and understanding words; a morpheme is the smallest unit of meaning (e.g. 'unhappily' has three morphemes)."},
+    {"term": "Free vs bound morphemes", "def": "Free morphemes stand alone (happy); bound morphemes attach to others (un-). Derivational morphemes change meaning/part of speech; inflectional morphemes modify tense, aspect, gender, case."},
+    {"term": "Syntax", "def": "The study of how words and morphemes combine into larger units (phrases, sentences); concerns word order, grammatical relations, hierarchical structure (constituency), agreement and form-meaning relations."},
+    {"term": "Constituents", "def": "Parts of a sentence (e.g. noun phrase, verb phrase, prepositional phrase). Tests for constituency: stand alone, replace with a pronoun, move together; substitutable constituents are syntactic categories."},
+    {"term": "Semantics", "def": "The sub-discipline studying meaning as an element of language; lexical semantics studies word meaning, alongside reference, truth conditions, and the structure of meaning."},
+    {"term": "Pragmatics", "def": "Studies meaning beyond the literal utterance, including implied meaning and the negotiation of meaning between speaker and listener."},
+    {"term": "The bitter lesson (Sutton)", "def": "Across 70 years of AI research, general methods that leverage computation ultimately win by a large margin; building in how we think we think does not work in the long run."},
+    {"term": "Topic modelling / LDA", "def": "Unsupervised discovery of themes in document collections; Latent Dirichlet Allocation is a generative model where each topic is a probability distribution over a fixed vocabulary and the number of topics k is set in advance."}
+  ],
+  "mustKnow": [
+    "Two contrasting views of NLP: Chomsky (probability of a sentence is 'useless', grammar autonomous and independent of meaning) vs statistical learning (Jelinek: 'Every time I fire a linguist, performance goes up'; Norvig's 'On Chomsky and the Two Cultures of Statistical Learning').",
+    "Sutton's bitter lesson: general methods leveraging computation are most effective by a large margin.",
+    "What language is NOT natural: programming languages and constructed languages/conlangs (Esperanto, Lojban, Klingon, Dothraki, Na'vi); animal communication is natural but not always considered language by linguists.",
+    "Related fields: Computational Linguistics, Corpus Linguistics, Text analytics (Neuro-Linguistic Programming is crossed out / not legitimate).",
+    "Linguistics is descriptive not prescriptive; languages are superficially different but share universal properties, and none is more primitive/complex/difficult than another.",
+    "Modes of language: speech, writing and sign language are equal realisations of the underlying faculty of language; no form is more pure.",
+    "The structural subfields (Table 1.1): Phonetics (sounds), Phonology (sound systems), Morphology (word structure), Syntax (sentence structure), Semantics (sentence meaning), Pragmatics (use for communicative goals).",
+    "Phonetics vs phonology: phonetics = physical production/classification of sounds; phonology = abstract rules organising sounds in a language; allophones e.g. the /p/ in pin, bin, spin.",
+    "Morpheme counting: 'happy' = 1, 'unhappy' = 2, 'unhappily' = 3; affixes can be prefix, suffix, infix (e.g. expletive infixation), or circumfix; there are rules.",
+    "Analytic languages use sequences of free morphemes (word order matters); synthetic languages use bound morphemes (flexible order); agglutinating languages are highly synthetic.",
+    "Morphology in NLP: stemming and lemmatization reduce inflected/derived forms to a common base (am/are/is -> be; car/cars/car's -> car).",
+    "ghoti = creative respelling of 'fish' (gh as in enough, o as in women, ti as in nation), illustrating that English orthography maps poorly onto sounds; the IPA gives a consistent sound notation.",
+    "Parsing produces structure: lexicalized constituency parse (S, NP, VP, PP) vs unlabeled dependency tree.",
+    "Topic modelling distinctions: supervised classification (gold labels) vs unsupervised clustering (no labels) vs topic modelling (open-ended topics, k fixed in advance); LDA acronym clashes with Linear Discriminant Analysis; alternatives include non-negative matrix factorization; libraries include scikit-learn, Gensim, stm, BERTopic, pyLDAvis."
+  ]
+}

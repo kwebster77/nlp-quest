@@ -1,0 +1,318 @@
+{
+  "topic": "BERT, Masked LMs & Post-training (RLHF)",
+  "source": "s8-bert / w7-posttraining / SLP3 Ch11",
+  "questions": [
+    {
+      "id": "bert-1",
+      "question": "What is a 'base model' as described in the slides?",
+      "options": [
+        "A small distilled version of a larger LLM",
+        "A model aligned with human preferences via RLHF",
+        "A model trained only on instruction-response pairs",
+        "A pre-trained language model with no further training or tuning"
+      ],
+      "answer": 3,
+      "explanation": "A base model is a pre-trained LM with no further training or tuning; it simply continues input tokens in the most likely way given its training corpus.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bert-2",
+      "question": "According to the slides, further training/tuning of LLMs is broken roughly into which two types?",
+      "options": [
+        "Model alignment and instruction tuning",
+        "Sparse retrieval and dense retrieval",
+        "Pre-training and decoding",
+        "Tokenization and embedding"
+      ],
+      "answer": 0,
+      "explanation": "The slides split further tuning into model alignment and instruction tuning.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bert-3",
+      "question": "What does 'alignment' broadly refer to in the context of LLMs?",
+      "options": [
+        "Synchronizing model weights across training nodes",
+        "Keeping LLM responses aligned with user goals and broader societal goals (e.g. deterring toxic language)",
+        "Aligning token embeddings across languages",
+        "Matching query and document vectors in retrieval"
+      ],
+      "answer": 1,
+      "explanation": "Alignment refers to keeping responses aligned with user goals and broad societal goals, such as deterring toxic language or not helping with weapons development.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bert-4",
+      "question": "What is the goal of instruction tuning?",
+      "options": [
+        "To compress the model for faster inference",
+        "To train LLMs to respond to objectives other than simply producing the most likely next word",
+        "To remove the next-sentence-prediction loss",
+        "To build an inverted index over documents"
+      ],
+      "answer": 1,
+      "explanation": "Instruction tuning trains LLMs to respond to objectives like conversation, QA, translation, and classification rather than just predicting the most likely next word.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bert-5",
+      "question": "How is supervised fine-tuning (SFT / instruction tuning) actually performed according to the slides?",
+      "options": [
+        "By freezing all weights and only adjusting the tokenizer",
+        "By training a separate reward model from scratch",
+        "By reinforcement learning against verifiable rewards",
+        "By continuing training on instructions and responses using the same language modeling objective"
+      ],
+      "answer": 3,
+      "explanation": "SFT continues training the model on a corpus of instructions and responses using the same language modeling objective used originally.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bert-6",
+      "question": "LORA is mentioned in the slides as an example of what?",
+      "options": [
+        "A multilingual tokenizer",
+        "A retrieval architecture",
+        "Parameter-efficient fine tuning",
+        "A reward modeling algorithm"
+      ],
+      "answer": 2,
+      "explanation": "The slides note instruction tuning may use parameter-efficient fine tuning, e.g. LORA.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bert-7",
+      "question": "What is Retrieval Augmented Generation (RAG) as described?",
+      "options": [
+        "Use IR to retrieve documents from a collection, then use an LLM to generate an answer conditioned on those documents",
+        "A method for masking 15% of tokens during pretraining",
+        "A loss function for next sentence prediction",
+        "A way to align outputs with human preferences"
+      ],
+      "answer": 0,
+      "explanation": "RAG uses information retrieval to fetch documents, then an LLM generates an answer conditioned on the retrieved documents.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bert-8",
+      "question": "The slides list three architectures for large language models. Which are they?",
+      "options": [
+        "Sparse, dense, and hybrid",
+        "Causal, masked, and verifiable",
+        "Encoders, decoders, and encoder-decoders",
+        "Static, contextual, and positional"
+      ],
+      "answer": 2,
+      "explanation": "The three architectures are decoders (GPT, Claude, Llama), encoders (BERT family), and encoder-decoders (Flan-T5, Whisper).",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bert-9",
+      "question": "Which class of model is a decoder, as characterized in the slides?",
+      "options": [
+        "A generative, left-to-right (causal, autoregressive) model that generates tokens one at a time",
+        "A model that maps one sequence to another for translation",
+        "A bidirectional model trained by predicting masked tokens",
+        "A sparse retrieval model based on tf-idf"
+      ],
+      "answer": 0,
+      "explanation": "Decoders (GPT, Claude, Llama) are generative models that iteratively generate output tokens one at a time, left to right (causal, autoregressive).",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bert-10",
+      "question": "How are encoders (Masked Language Models like BERT) trained, per the slides?",
+      "options": [
+        "By predicting words from surrounding words on both sides",
+        "By mapping acoustics to words",
+        "By ranking documents against a query",
+        "By predicting the next token left to right"
+      ],
+      "answer": 0,
+      "explanation": "Encoders/MLMs are trained by predicting words from surrounding words on both sides, and are usually fine-tuned on supervised data for classification.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bert-11",
+      "question": "What distinguishes bidirectional self-attention from causal self-attention according to the slides?",
+      "options": [
+        "Bidirectional simply removes the mask so each position can attend to the entire input sequence",
+        "Bidirectional uses a different optimizer",
+        "Bidirectional only attends to future tokens",
+        "Bidirectional uses no positional embeddings"
+      ],
+      "answer": 0,
+      "explanation": "The slides state you just remove the mask: bidirectional self-attention contextualizes each output using information from the entire input sequence, not just prior tokens.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bert-12",
+      "question": "What does BERT stand for?",
+      "options": [
+        "Bidirectional Encoder Representations from Transformers",
+        "Bilingual Encoder for Retrieval Tasks",
+        "Balanced Embedding Retrieval Transformer",
+        "Base Encoder with Recurrent Training"
+      ],
+      "answer": 0,
+      "explanation": "BERT = Bidirectional Encoder Representations from Transformers (Devlin et al., 2019).",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bert-13",
+      "question": "Which tokenizer and vocabulary size does BERT use according to the slides?",
+      "options": [
+        "WordPiece, 30,000 English-only tokens",
+        "SentencePiece Unigram LM, 250,000 multilingual tokens",
+        "Character-level, 10,000 tokens",
+        "Byte-pair encoding, 50,000 tokens"
+      ],
+      "answer": 0,
+      "explanation": "BERT uses a WordPiece tokenizer with 30,000 English-only tokens; XLM-RoBERTa uses SentencePiece Unigram LM with 250,000 multilingual tokens.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bert-14",
+      "question": "In BERT's masked LM training, what fraction of tokens are randomly chosen for masking?",
+      "options": [
+        "80%",
+        "15%",
+        "50%",
+        "5%"
+      ],
+      "answer": 1,
+      "explanation": "15% of tokens are randomly chosen to be part of the masking.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bert-15",
+      "question": "Of the tokens chosen for masking in BERT, what happens to them?",
+      "options": [
+        "80% deleted, 20% replaced with [MASK]",
+        "80% replaced with [MASK], 10% replaced with a random token, 10% left unchanged",
+        "100% are replaced with [MASK]",
+        "50% replaced with [MASK], 50% deleted"
+      ],
+      "answer": 1,
+      "explanation": "For chosen tokens: 80% become [MASK], 10% are replaced with a random token, and 10% are left unchanged.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bert-16",
+      "question": "What loss is used to drive learning from the model's predictions in masked language modeling?",
+      "options": [
+        "Bradley-Terry preference loss",
+        "Cross-entropy loss over the vocabulary for each masked token",
+        "Mean squared error",
+        "Cosine similarity loss"
+      ],
+      "answer": 1,
+      "explanation": "The model produces a probability distribution over the vocabulary for each missing token and is trained with cross-entropy loss, averaged over the batch.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bert-17",
+      "question": "In BERT's Next Sentence Prediction task, what does the model predict?",
+      "options": [
+        "The sentiment of the sentence pair",
+        "Whether two sentences are a real adjacent pair from the corpus or an unrelated pair",
+        "The part-of-speech of each token",
+        "The next word in a sentence"
+      ],
+      "answer": 1,
+      "explanation": "NSP predicts whether two given sentences are a real pair of adjacent sentences from the training corpus or a pair of unrelated sentences.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bert-18",
+      "question": "How are the special tokens [CLS] and [SEP] used in BERT's input?",
+      "options": [
+        "[CLS] marks named entities and [SEP] marks numbers",
+        "[CLS] separates sentences and [SEP] starts the input",
+        "Both mark masked positions",
+        "[CLS] is prepended to the input pair and [SEP] is placed between (and after) the sentences"
+      ],
+      "answer": 3,
+      "explanation": "[CLS] is prepended to the input sentence pair, and [SEP] is placed between the two sentences and after the second sentence.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bert-19",
+      "question": "For Next Sentence Prediction, which representation is fed to the classifier head?",
+      "options": [
+        "The [CLS] token's final-layer output (h_CLS)",
+        "The average of all token embeddings",
+        "The unembedding matrix",
+        "The [SEP] token embedding"
+      ],
+      "answer": 0,
+      "explanation": "The final-layer h_CLS representation of the [CLS] token is input to the NSP classifier head (weights W_NSP).",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bert-20",
+      "question": "What is the difference between static and contextual embeddings?",
+      "options": [
+        "Static embeddings are bidirectional; contextual are causal",
+        "Static embeddings represent word types (dictionary entries); contextual embeddings represent word instances (one per occurrence)",
+        "Static embeddings use cosine; contextual use dot product",
+        "Static embeddings are larger than contextual embeddings"
+      ],
+      "answer": 1,
+      "explanation": "Static embeddings represent word types (dictionary entries), while contextual embeddings represent word instances, one per occurrence in context.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bert-21",
+      "question": "The slides note that contextual embeddings tend to be 'anisotropic.' What does this mean?",
+      "options": [
+        "They cannot be compared with cosine at all",
+        "They all point in roughly the same direction, giving high inherent cosines",
+        "They have zero magnitude",
+        "They are all orthogonal to each other"
+      ],
+      "answer": 1,
+      "explanation": "Anisotropic means embeddings all point in roughly the same direction, so they have high inherent cosines (Ethayarajh 2019).",
+      "difficulty": "hard"
+    },
+    {
+      "id": "bert-22",
+      "question": "For fine-tuning BERT on Natural Language Inference (premise/hypothesis pairs), which output is used for classification?",
+      "options": [
+        "The mean of premise token vectors",
+        "The [SEP] token vector",
+        "The output vector for the [CLS] token",
+        "The last token's vector"
+      ],
+      "answer": 2,
+      "explanation": "The premise/hypothesis pair is passed through the bidirectional encoder and the [CLS] output vector is used as input to the classification head.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bert-23",
+      "question": "What is BIO tagging used for in sequence labeling?",
+      "options": [
+        "Aligning model outputs with preferences",
+        "Compressing the vocabulary",
+        "Turning a segmentation task (finding entity boundaries) into a classification task",
+        "Computing tf-idf weights"
+      ],
+      "answer": 2,
+      "explanation": "BIO tagging (Ramshaw and Marcus 1995) lets us turn a segmentation task, like finding entity boundaries, into a per-token classification task.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bert-24",
+      "question": "How does RLVR (Reinforcement Learning with Verifiable Rewards) differ from RLHF, per the slides?",
+      "options": [
+        "RLVR gets feedback from automatically verifiable tasks (e.g. does a program compile?), whereas RLHF's ground truth is human preferences",
+        "RLVR is only for translation, RLHF is only for classification",
+        "They are identical methods with different names",
+        "RLVR uses human preferences as ground truth, RLHF uses verifiable signals"
+      ],
+      "answer": 0,
+      "explanation": "RLHF is like AlphaGo with human preferences as ground truth; RLVR gets feedback from automatically verifiable tasks such as whether a Python program compiles or a board state is checkmate.",
+      "difficulty": "hard"
+    }
+  ]
+}

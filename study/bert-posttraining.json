@@ -1,0 +1,43 @@
+{
+  "topic": "BERT, Masked LMs & Post-training (RLHF)",
+  "chapter": "11",
+  "summary": "BERT-style bidirectional encoders are trained with masked language modeling to produce contextual embeddings used for classification, while post-training methods (instruction tuning/SFT, RLHF, RLVR, RAG) turn base text-completion models into useful, aligned assistants.",
+  "quickStudy": [
+    "A base model only continues the most likely tokens; post-training (alignment + instruction tuning) makes it useful for conversation, QA, and classification.",
+    "MLM masks 15% of tokens with an 80/10/10 split: 80% [MASK], 10% random token, 10% unchanged.",
+    "Bidirectional encoders (BERT) just remove the causal mask, so each token is contextualized using the entire sequence (both sides).",
+    "The [CLS] token's final-layer representation is fed to a classification head for sentence and sentence-pair classification.",
+    "RLHF = RL from human preferences (like AlphaGo); RLVR = RL from automatically verifiable rewards (like AlphaZero, e.g. does the code compile).",
+    "RAG retrieves top-k relevant passages with an IR retriever, then has the LLM generate an answer conditioned on them, helping with hallucination, proprietary data, and dynamic data."
+  ],
+  "keyConcepts": [
+    {"term": "Base model", "def": "A pre-trained LM with no further tuning; it simply continues input tokens in the most likely way and has no guaranteed useful behaviour or tone."},
+    {"term": "Alignment", "def": "Post-training to keep LLM responses aligned with user goals and broad societal goals, e.g. deterring toxic language or refusing weapons help."},
+    {"term": "Instruction tuning (SFT)", "def": "Supervised fine-tuning that continues training on a corpus of instructions and responses using the same language-modeling objective, so the model responds to objectives beyond next-word prediction."},
+    {"term": "LoRA", "def": "A parameter-efficient fine-tuning method used during instruction tuning to adapt the model without updating all parameters."},
+    {"term": "Reward model", "def": "A model learned from preference data (e.g. Bradley-Terry) that scores outputs; it provides the signal used to optimize the LLM in RLHF."},
+    {"term": "RLHF", "def": "Reinforcement Learning from Human Feedback: RL where the ground truth is human preferences, making it similar to ordinary supervised learning (like AlphaGo)."},
+    {"term": "RLVR", "def": "Reinforcement Learning with Verifiable Rewards: feedback comes from automatically verifiable tasks (checkmate, code compiling, game points), analogous to AlphaZero."},
+    {"term": "RAG", "def": "Retrieval-Augmented Generation: use IR to retrieve documents from a collection, then have the LLM generate an answer conditioned on those documents."},
+    {"term": "Masked Language Modeling (MLM)", "def": "Training objective where the model predicts one or more masked words from all surrounding words on both sides, using cross-entropy loss on each prediction."},
+    {"term": "BERT", "def": "Bidirectional Encoder Representations from Transformers (Devlin et al. 2019): 30k WordPiece tokens, N=512 context, d=768, L=12 layers, A=12 heads, ~100M parameters."},
+    {"term": "Next Sentence Prediction (NSP)", "def": "Auxiliary BERT task predicting whether two sentences are a real adjacent pair or unrelated; uses [CLS]/[SEP] tokens and a W_NSP classifier on the final [CLS] vector."},
+    {"term": "Contextual embeddings", "def": "Embeddings that represent word instances (one per occurrence in context) rather than static word types, giving a fine-grained continuous model of meaning."},
+    {"term": "BIO Tagging", "def": "A scheme (Ramshaw and Marcus 1995) that converts a segmentation task like NER into a per-token classification task using Begin/Inside/Outside labels."},
+    {"term": "Sparse vs Dense retrieval", "def": "Sparse retrieval represents query and doc as tf-idf/BM25 word-count vectors; dense retrieval uses LLM embeddings, with similarity via dot product or cosine in both."}
+  ],
+  "mustKnow": [
+    "MLM masks 15% of tokens, split 80% replaced with [MASK], 10% replaced with a random (unigram-sampled) token, 10% left unchanged.",
+    "Bidirectional self-attention is obtained simply by removing the causal mask used in left-to-right (autoregressive) decoders.",
+    "BERT prepends [CLS] and uses [SEP] between and after sentences; the final-layer [CLS] vector is the input to classification heads.",
+    "BERT: ~100M params, 30,000 English WordPiece tokens, context N=512, d=768, L=12 layers, A=12 attention heads.",
+    "XLM-RoBERTa: ~550M params, 250,000 multilingual SentencePiece Unigram tokens, N=512, d=1024, L=24, A=16.",
+    "Instruction tuning (SFT) uses the same next-token language-modeling objective, just on instruction-response data.",
+    "RLHF is RL grounded in human preferences (like AlphaGo); RLVR uses automatically verifiable rewards like compiling code or game points (like AlphaZero).",
+    "PPO (Proximal Policy Optimization) uses the reward model's loss to update the LLM; DPO (Direct Preference Optimization) optimizes preferences directly.",
+    "RAG addresses three LLM problems: hallucination (up to 88% in legal per Dahl 2024), inability to use proprietary data, and inability to handle dynamic data.",
+    "Three LLM architectures: decoders (GPT/Claude/Llama, causal), encoders (BERT family, MLM), and encoder-decoders (Flan-T5, Whisper) for sequence-to-sequence.",
+    "Some models like RoBERTa drop the NSP loss; BERT was originally trained with 40 passes over the data.",
+    "Few-shot, zero-shot, and chain-of-thought happen in the prompt at inference time with no model weight updates (in-context learning)."
+  ]
+}

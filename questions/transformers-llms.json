@@ -1,0 +1,344 @@
+{
+  "topic": "Transformers & Large Language Models",
+  "source": "s6-transformers / w5-llms / SLP3 Ch9",
+  "questions": [
+    {
+      "id": "tf-1",
+      "question": "What is the main limitation of static word embeddings (e.g. word2vec) that contextual embeddings address?",
+      "options": [
+        "They cannot be learned with gradient descent",
+        "They require too much memory to store on modern GPUs",
+        "They only work for languages written left-to-right",
+        "The embedding for a word does not change to reflect its meaning in different contexts"
+      ],
+      "answer": 3,
+      "explanation": "Static embeddings assign one fixed vector per word, so a word like 'it' has the same representation regardless of surrounding words. Contextual embeddings give each word a different vector depending on context.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tf-2",
+      "question": "According to the slides, attention is most formally described as which operation?",
+      "options": [
+        "A recurrent update of a hidden state",
+        "A nonlinear convolution over a window",
+        "A weighted sum of vectors",
+        "An element-wise product of two matrices"
+      ],
+      "answer": 2,
+      "explanation": "The slides define attention as a mechanism for computing a token's embedding by selectively integrating information from surrounding tokens, and 'more formally: a method for doing a weighted sum of vectors.'",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tf-3",
+      "question": "In an attention head, what three roles does each input vector x_i play?",
+      "options": [
+        "Input, hidden, and output",
+        "Logit, score, and probability",
+        "Encoder, decoder, and head",
+        "Query, key, and value"
+      ],
+      "answer": 3,
+      "explanation": "Each vector is projected into a query (current element being compared), a key (a preceding input compared against the current element), and a value (a preceding element's content that gets weighted and summed).",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tf-4",
+      "question": "How is the similarity between the current element x_i and a prior element x_j computed in an attention head?",
+      "options": [
+        "Cosine distance between the raw vectors x_i and x_j",
+        "Dot product between the value v_i and the value v_j",
+        "Dot product between the query q_i and the key k_j",
+        "Euclidean distance between q_i and v_j"
+      ],
+      "answer": 2,
+      "explanation": "The slides specify using the dot product between q_i and k_j to compute similarity; instead of summing the x_j directly, the head sums the value vectors v_j.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tf-5",
+      "question": "Which matrices are used to project each vector x_i into its query, key, and value representations?",
+      "options": [
+        "E, E_pos, and U",
+        "W^1, W^2, and W^3 of the feedforward layer",
+        "The softmax, mask, and layer-norm matrices",
+        "W^Q, W^K, and W^V"
+      ],
+      "answer": 3,
+      "explanation": "The slides state we use learned projection matrices W^Q (query), W^K (key), and W^V (value) to map x_i into each role.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tf-6",
+      "question": "Why is attention in a causal language model described as 'left-to-right' / masked?",
+      "options": [
+        "It reduces the quadratic cost of attention to linear",
+        "Position embeddings are only defined for earlier tokens",
+        "Layer normalization only works on prior tokens",
+        "Guessing the next word would be trivial if a query could attend to keys that follow it, so future positions are masked"
+      ],
+      "answer": 3,
+      "explanation": "QK^T produces a score for every query-key pair, including future keys. Since predicting the next word is trivial if you already know it, the future is masked out.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tf-7",
+      "question": "How is masking out the future implemented before the softmax?",
+      "options": [
+        "Set future query vectors to the zero vector",
+        "Multiply future cells by the temperature parameter",
+        "Add negative infinity to the cells in the upper triangle of QK^T, so softmax turns them to 0",
+        "Remove future tokens from the vocabulary"
+      ],
+      "answer": 2,
+      "explanation": "The slides explain that -infinity is added to the upper-triangle cells of QK^T; the softmax then maps these to 0 weight, blocking attention to future tokens.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tf-8",
+      "question": "What does Layer Norm correspond to, according to the slides?",
+      "options": [
+        "A dropout mask applied to attention weights",
+        "A learned positional offset added to embeddings",
+        "A variation of the z-score from statistics applied to a single vector in a hidden layer",
+        "A softmax over the residual stream"
+      ],
+      "answer": 2,
+      "explanation": "The slides describe layer norm as a variation of the statistical z-score, applied (normalized) to a single hidden-layer vector; the vector x_i is normalized twice within a block.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tf-9",
+      "question": "Per Elhage et al. (2021), how can attention heads be viewed in relation to the residual stream?",
+      "options": [
+        "As literally moving information from the residual stream of a neighboring token into the current stream",
+        "As normalizing the residual stream to unit length",
+        "As deleting redundant tokens from the residual stream",
+        "As converting logits in the residual stream into probabilities"
+      ],
+      "answer": 0,
+      "explanation": "All parts of a transformer block operate on a single token's residual stream except attention, which Elhage et al. describe as moving information from neighboring tokens' streams into the current one.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "tf-10",
+      "question": "A transformer is built by stacking transformer blocks. What is true of the vectors flowing between blocks?",
+      "options": [
+        "They are reduced to a single scalar per token",
+        "They alternate between query and key spaces",
+        "They all have the same dimensionality d",
+        "Their dimensionality doubles at each block"
+      ],
+      "answer": 2,
+      "explanation": "The slides note a transformer is a stack of blocks so that all the vectors are of the same dimensionality d, allowing residual streams to pass cleanly upward.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tf-11",
+      "question": "Why is a feedforward layer included in the transformer block?",
+      "options": [
+        "To compute the dot-product similarities",
+        "To mask out future tokens",
+        "To convert logits into probabilities",
+        "To introduce nonlinearities"
+      ],
+      "answer": 3,
+      "explanation": "The slides state 'We'll need nonlinearities, so a feedforward layer' — attention itself is largely linear, so the feedforward sublayer supplies the nonlinearity.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tf-12",
+      "question": "The slides note that attention is 'quadratic in length.' What does this mean?",
+      "options": [
+        "The vocabulary size must be a perfect square",
+        "Each token attends to exactly two prior tokens",
+        "The embeddings are squared before the softmax",
+        "The cost grows with the square of the input sequence length"
+      ],
+      "answer": 3,
+      "explanation": "Because QK^T scores every query against every key, the number of comparisons (and cost) scales with the square of the sequence length N.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tf-13",
+      "question": "How is the input embedding x for each token constructed at the input layer?",
+      "options": [
+        "By averaging all token embeddings in the context",
+        "By concatenating the query and key vectors",
+        "By adding the token (word) embedding and the positional embedding",
+        "By multiplying the logit vector by the softmax"
+      ],
+      "answer": 2,
+      "explanation": "The slides state X is created by adding two distinct embeddings for each input token: the token embedding and the positional embedding.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tf-14",
+      "question": "In the simplest 'absolute position' scheme described, how are position embeddings obtained?",
+      "options": [
+        "They are copied from the token embedding matrix E",
+        "They are computed as the dot product of adjacent tokens",
+        "They are fixed sinusoidal functions that are never updated",
+        "They are randomly initialized, one per integer position, and learned during training like word embeddings"
+      ],
+      "answer": 3,
+      "explanation": "The slides describe learning a position embedding matrix starting from randomly initialized embeddings (one per integer up to a max length), learned along with other parameters, just like word embeddings.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tf-15",
+      "question": "What does the unembedding layer (language modeling head) do?",
+      "options": [
+        "Projects the final hidden vector (shape 1 x d) to a logit vector of shape 1 x |V|",
+        "Maps each token to its query, key, and value",
+        "Adds positional information to the token embeddings",
+        "Normalizes the residual stream with a z-score"
+      ],
+      "answer": 0,
+      "explanation": "The unembedding layer is a linear layer that maps the final-layer embedding (1 x d) to a 1 x |V| vector of logits, one score per vocabulary word.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tf-16",
+      "question": "What turns the logit vector u into a probability distribution over the vocabulary?",
+      "options": [
+        "The positional embedding",
+        "The softmax function",
+        "The masking function",
+        "Layer normalization"
+      ],
+      "answer": 1,
+      "explanation": "The logits (one score per word, shape 1 x |V|) are passed through softmax, which produces a probability distribution over the vocabulary of the same shape.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tf-17",
+      "question": "Which family of model architectures are GPT, Claude, and Llama examples of?",
+      "options": [
+        "Encoders (masked language models)",
+        "Static embedding models",
+        "Encoder-decoders (sequence-to-sequence)",
+        "Decoders (causal / autoregressive generative models)"
+      ],
+      "answer": 3,
+      "explanation": "The slides classify GPT, Claude, Llama, DeepSeek, and Mistral as decoders: generative, left-to-right (causal, autoregressive) models that generate one token at a time.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tf-18",
+      "question": "How are encoders (the BERT family / masked language models) trained?",
+      "options": [
+        "By generating tokens strictly left to right",
+        "By minimizing perplexity on n-gram counts only",
+        "By predicting words from the surrounding words on both sides",
+        "By mapping one full sequence to another sequence"
+      ],
+      "answer": 2,
+      "explanation": "The slides describe encoders as masked language models trained by predicting words from surrounding words on both sides, and usually finetuned on supervised data for classification.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tf-19",
+      "question": "What is meant by casting an NLP task as 'conditional generation'?",
+      "options": [
+        "Computing perplexity over the labeled test set",
+        "Encoding the input on both sides before decoding",
+        "Training a separate classifier head for each task",
+        "Framing the task as predicting the next word(s) conditioned on a prompt, e.g. completing 'The sentiment of ... is:'"
+      ],
+      "answer": 3,
+      "explanation": "Many tasks (sentiment, QA, etc.) are reframed as predicting words: the model is given a prompt and generates the continuation conditioned on it, P(w_i | w_<i).",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tf-20",
+      "question": "What is 'in-context learning'?",
+      "options": [
+        "Learning that improves performance by changing the context/activations, without updating any model parameters",
+        "Continued pretraining on new domain data",
+        "Updating model weights via gradient descent on demonstrations",
+        "Finetuning the unembedding layer only"
+      ],
+      "answer": 0,
+      "explanation": "Prompting (especially with demonstrations) is a learning signal, but unlike pretraining it changes only the context and activations — no parameters change. This is called in-context learning.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tf-21",
+      "question": "What is a system prompt?",
+      "options": [
+        "Instructions automatically and silently concatenated before a user prompt to shape model behavior",
+        "A demonstration example provided by the user",
+        "The cross-entropy loss used during pretraining",
+        "The logit vector produced by the unembedding layer"
+      ],
+      "answer": 0,
+      "explanation": "The slides describe a system prompt (e.g. 'You are a helpful and knowledgeable assistant...') that is automatically and silently concatenated to the user prompt; it can be very long (1700 words for Claude Opus 4).",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tf-22",
+      "question": "Why do the slides say we generally do NOT use greedy decoding?",
+      "options": [
+        "It is deterministic and produces generic, repetitive text",
+        "It requires updating parameters at each step",
+        "It cannot compute logits for rare words",
+        "It is too slow because it is quadratic in length"
+      ],
+      "answer": 0,
+      "explanation": "Greedy decoding always picks the most probable word, making it deterministic; the resulting text is generic and repetitive, so people prefer more diverse sampling-based methods.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tf-23",
+      "question": "Why does plain random (multinomial) sampling tend to produce weird sentences?",
+      "options": [
+        "It always selects the single most likely word",
+        "It divides every logit by a temperature greater than 1",
+        "It ignores the model's probability distribution entirely",
+        "The many low-probability words in the long tail collectively hold enough mass to be picked often"
+      ],
+      "answer": 3,
+      "explanation": "Although each tail word is individually unlikely, there are so many of them that their combined probability is large, so odd low-probability words get selected enough to generate strange text.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "tf-24",
+      "question": "How does temperature sampling reshape the distribution, and what happens as the temperature tau approaches 0?",
+      "options": [
+        "Add tau to each logit; as tau approaches 0 all words become equally likely",
+        "Subtract tau from each logit; as tau approaches 0 sampling becomes purely random",
+        "Divide each logit by tau before softmax; as tau approaches 0 the most likely word's probability approaches 1 (more greedy)",
+        "Multiply each logit by tau before softmax; as tau approaches 0 the distribution becomes uniform"
+      ],
+      "answer": 2,
+      "explanation": "Temperature sampling divides the logit by tau before softmax. Lower tau makes the inputs to softmax larger in magnitude, pushing high-probability words higher; as tau approaches 0 the top word's probability approaches 1, becoming greedy.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "tf-25",
+      "question": "Why is the next-word prediction training of LLMs called 'self-supervised'?",
+      "options": [
+        "It relies on human-labeled supervised data for each example",
+        "It uses the next word in the text itself as the label, needing no human annotation",
+        "The model supervises a smaller student model",
+        "It uses reinforcement learning from human feedback"
+      ],
+      "answer": 1,
+      "explanation": "Training takes raw text and asks the model to predict the next word, using that next word as the label — no manual labeling is required, hence 'self-supervised.'",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tf-26",
+      "question": "What is perplexity and how does it relate to model quality?",
+      "options": [
+        "The total log-likelihood of the test set; higher perplexity means a better model",
+        "The cross-entropy loss before normalization; it is independent of tokenization",
+        "The inverse probability of the test set normalized by length; lower perplexity means a better model",
+        "The number of parameters in the model divided by vocabulary size"
+      ],
+      "answer": 2,
+      "explanation": "Perplexity is the length-normalized inverse probability the model assigns to the test set (range [1, infinity]). The higher the sequence probability the lower the perplexity, so lower perplexity indicates a better model; minimizing perplexity equals maximizing probability.",
+      "difficulty": "medium"
+    }
+  ]
+}
