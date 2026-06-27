@@ -159,6 +159,16 @@
   .modal-close{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;border:1px solid var(--line);background:var(--card);cursor:pointer;color:var(--txt)}
   .modal-close:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
   #kofiFrame{border:none;width:100%;height:600px;border-radius:12px;background:#f9f9f9}
+  .installbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:66;max-width:520px;width:calc(100% - 24px);background:var(--card);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow-lg);padding:11px 12px;display:flex;align-items:center;gap:11px;animation:slideup .35s cubic-bezier(.2,1.1,.3,1)}
+  @keyframes slideup{from{opacity:0;transform:translate(-50%,20px)}to{opacity:1;transform:translate(-50%,0)}}
+  .installbar img{width:40px;height:40px;border-radius:10px;flex:none}
+  .installbar .it-txt{flex:1;line-height:1.3}
+  .installbar .it-txt b{font-weight:700;font-size:.9rem}
+  .installbar .it-txt .muted{font-size:.76rem}
+  .installbar .it-txt svg.lucide{width:15px;height:15px;vertical-align:-3px}
+  .installbar .it-close{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;color:var(--muted)}
+  .installbar .it-close:hover{border-color:var(--accent);color:var(--accent)}
+  .installbar .btn-primary{padding:9px 14px;flex:none}
   .opt.locked{cursor:default}
   .opt.sel{border-color:var(--accent);background:var(--accent-soft)}
   .opt.sel .key{background:var(--accent);color:#fff}
@@ -208,6 +218,7 @@
     <p class="muted center" style="font-size:.74rem;margin:8px 4px 2px">Secure donation handled by Ko-fi. Having trouble? <a id="kofiExternal" href="#" target="_blank" rel="noopener">open on ko-fi.com</a></p>
   </div>
 </div>
+<div id="installBar" class="installbar hide"></div>
 <div class="wrap">
   <header class="topbar">
     <h1><i data-lucide="brain-circuit"></i> NLP Quest</h1>
@@ -660,12 +671,32 @@
   $("#kofiClose").onclick=closeKofi;
   $("#kofiModal").onclick=e=>{if(e.target===$("#kofiModal"))closeKofi();};
 
+  // ---- "Add to Home Screen" / install prompt ----
+  let deferredPrompt=null;
+  function isStandalone(){return (window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;}
+  function installDismissed(){try{return localStorage.getItem("nlp_install_dismiss")==="1";}catch(e){return false;}}
+  function dismissInstall(){$("#installBar").classList.add("hide");try{localStorage.setItem("nlp_install_dismiss","1");}catch(e){}}
+  function showInstall(html){const b=$("#installBar");b.innerHTML=html;b.classList.remove("hide");
+    const x=b.querySelector(".it-close");if(x)x.onclick=dismissInstall;paint();}
+  window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;
+    if(isStandalone()||installDismissed())return;
+    showInstall(`<img src="icon-192.png" alt=""><div class="it-txt"><b>Install NLP Quest</b><div class="muted">Add it to your home screen for offline study.</div></div>
+      <button class="btn-primary" id="instGo">${ic("download")} Install</button><button class="it-close" title="Not now">${ic("x")}</button>`);
+    $("#instGo").onclick=function(){$("#installBar").classList.add("hide");deferredPrompt.prompt();
+      if(deferredPrompt.userChoice)deferredPrompt.userChoice.then(()=>{deferredPrompt=null;});};});
+  window.addEventListener("appinstalled",()=>{$("#installBar").classList.add("hide");deferredPrompt=null;});
+  function maybeIOSInstall(){const ua=navigator.userAgent||"";
+    const isIOS=/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+    const isSafari=/safari/i.test(ua)&&!/crios|fxios|edgios|android/i.test(ua);
+    if(isIOS&&isSafari&&!isStandalone()&&!installDismissed())
+      showInstall(`<img src="icon-192.png" alt=""><div class="it-txt"><b>Install NLP Quest</b><div class="muted">Tap ${ic("share")} then “Add to Home Screen”.</div></div><button class="it-close" title="Not now">${ic("x")}</button>`);}
+
   document.addEventListener("keydown",e=>{
     if(e.key==="Escape"&&!$("#kofiModal").classList.contains("hide")){closeKofi();return;}
     if($("#quiz").classList.contains("hide"))return;
     if(["1","2","3","4"].includes(e.key)){const b=$$("#opts .opt")[+e.key-1];if(b)b.click();}else if(e.key==="Enter"){e.preventDefault();$("#nextBtn").click();}});
 
-  route();paint();
+  route();paint();maybeIOSInstall();
 })();
 </script>
 <script>/* PWA: register service worker (no-op on file:// or unsupported browsers) */
