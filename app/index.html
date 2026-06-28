@@ -551,9 +551,15 @@
   function qType(q){return q.type||"single";}
   function answered(it){const t=qType(it.q);if(t==="numeric")return it.picked!=null&&String(it.picked).trim()!=="";if(t==="multi")return Array.isArray(it.picked)&&it.picked.length>0;return it.picked!=null;}
   function arrEq(a,b){if(!Array.isArray(a)||!Array.isArray(b)||a.length!==b.length)return false;const x=a.slice().sort((m,n)=>m-n),y=b.slice().sort((m,n)=>m-n);return x.every((v,i)=>v===y[i]);}
-  function numEq(p,ans,accept){if(p==null)return false;const norm=s=>String(s).trim().toLowerCase().replace(/\s+/g,"");
-    const cand=[ans].concat(accept||[]).map(norm),pn=norm(p);if(cand.indexOf(pn)>=0)return true;
-    const pf=parseFloat(p);return !isNaN(pf)&&cand.some(c=>{const cf=parseFloat(c);return !isNaN(cf)&&Math.abs(pf-cf)<1e-9;});}
+  function toNum(s){s=String(s).trim().toLowerCase().replace(/\s+/g,"").replace(",",".");
+    if(/^-?\d*\.?\d+$/.test(s))return parseFloat(s);
+    const m=s.match(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);if(m){const d=parseFloat(m[2]);if(d)return parseFloat(m[1])/d;}
+    return NaN;}
+  function numEq(p,ans,accept){if(p==null||String(p).trim()==="")return false;
+    const norm=s=>String(s).trim().toLowerCase().replace(/\s+/g,""),pn=norm(p),cand=[ans].concat(accept||[]);
+    if(cand.some(c=>norm(c)===pn))return true;              // exact text match (e.g. "8/50")
+    const pf=toNum(p);if(isNaN(pf))return false;            // otherwise compare numeric value
+    return cand.some(c=>{const cf=toNum(c);return !isNaN(cf)&&Math.abs(pf-cf)<1e-9;});}
   function isCorrect(it){const q=it.q,t=qType(q);if(t==="numeric")return numEq(it.picked,q.answer,q.accept);if(t==="multi")return arrEq(it.picked,q.answer);return it.picked===q.answer;}
   function optText(q,i){return esc(q.options[i]);}
   function fmtPicked(it){const q=it.q,t=qType(q);if(!answered(it))return "<i>skipped</i>";

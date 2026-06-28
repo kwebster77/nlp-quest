@@ -1,6 +1,6 @@
 /* NLP Quest service worker — offline app shell + installable PWA.
    Bump CACHE when you change any app file so users get the update. */
-const CACHE = "nlpquest-v2";
+const CACHE = "nlpquest-v3";
 const ASSETS = [
   "./", "index.html",
   "questions.js", "practice-exam.js", "study.js", "lucide.min.js",
